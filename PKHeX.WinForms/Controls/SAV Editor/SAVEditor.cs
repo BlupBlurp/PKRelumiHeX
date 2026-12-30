@@ -710,6 +710,7 @@ public partial class SAVEditor : UserControl, ISlotViewer<PictureBox>, ISaveFile
         SAV7b b7 => new SAV_Trainer7GG(b7),
         SAV8SWSH swsh => new SAV_Trainer8(swsh),
         SAV8BS bs => new SAV_Trainer8b(bs),
+        SAVRelumi relumi => new SAV_TrainerRelumi(relumi),
         SAV8LA la => new SAV_Trainer8a(la),
         SAV9SV sv => new SAV_Trainer9(sv),
         SAV9ZA za => new SAV_Trainer9a(za),

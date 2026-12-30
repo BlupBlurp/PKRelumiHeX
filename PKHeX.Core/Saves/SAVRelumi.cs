@@ -41,6 +41,8 @@ public sealed class SAVRelumi : SaveFile
     public SAVRelumi(JsonObject root) : base(new byte[SlotBufferSize])
     {
         Root = root;
+        Trainer = new TrainerRelumi(this);
+        LumiData = new RelumiLumiData(this);
         Zukan = new ZukanRelumi(this);
         initialSlots = new byte[SlotBufferSize];
         Initialize();
@@ -51,6 +53,8 @@ public sealed class SAVRelumi : SaveFile
     private SAVRelumi(JsonObject root, byte[] slots, byte[] initial) : base(slots)
     {
         Root = root;
+        Trainer = new TrainerRelumi(this);
+        LumiData = new RelumiLumiData(this);
         Zukan = new ZukanRelumi(this);
         initialSlots = initial;
         Initialize();
@@ -133,13 +137,24 @@ public sealed class SAVRelumi : SaveFile
         return value.TryGetValue<int>(out var direct) ? direct : fallback;
     }
 
-    private static uint ReadUInt32(JsonNode? node, uint fallback)
+    internal static uint ReadUInt32(JsonNode? node, uint fallback)
     {
         if (node is not JsonValue value)
             return fallback;
         if (value.TryGetValue<JsonElement>(out var element))
             return element.ValueKind == JsonValueKind.Number && element.TryGetUInt32(out var u) ? u : fallback;
         return value.TryGetValue<uint>(out var direct) ? direct : fallback;
+    }
+
+    internal static float ReadSingle(JsonNode? node, float fallback)
+    {
+        if (node is not JsonValue value)
+            return fallback;
+        if (value.TryGetValue<JsonElement>(out var element))
+            return element.ValueKind == JsonValueKind.Number && element.TryGetSingle(out var f) ? f : fallback;
+        if (value.TryGetValue<float>(out var direct))
+            return direct;
+        return value.TryGetValue<double>(out var wide) ? (float)wide : fallback;
     }
 
     internal static bool ReadBool(JsonNode? node, bool fallback)
@@ -158,7 +173,7 @@ public sealed class SAVRelumi : SaveFile
         return value.TryGetValue<bool>(out var direct) ? direct : fallback;
     }
 
-    private static string ReadString(JsonNode? node)
+    internal static string ReadString(JsonNode? node)
     {
         if (node is not JsonValue value)
             return string.Empty;
@@ -345,72 +360,24 @@ public sealed class SAVRelumi : SaveFile
         }
     }
 
-    private JsonObject? MyStatus => SaveData["playerData"] is JsonObject player && player["mystatus"] is JsonObject status ? status : null;
-    private JsonObject? PlayerConfig => SaveData["playerData"] is JsonObject player && player["config"] is JsonObject config ? config : null;
+    public TrainerRelumi Trainer { get; }
+    public RelumiLumiData LumiData { get; }
 
-    // Minimal trainer fields used when adapting imported entities; the trainer editor comes later.
-    public override string OT
-    {
-        get => ReadString(MyStatus?["name"]);
-        set
-        {
-            if (MyStatus is { } status)
-                status["name"] = value;
-        }
-    }
-
-    public override uint ID32
-    {
-        get => ReadUInt32(MyStatus?["id"], 0);
-        set
-        {
-            if (MyStatus is { } status)
-                status["id"] = JsonValue.Create(value);
-        }
-    }
-
-    public override ushort TID16
-    {
-        get => (ushort)ID32;
-        set => ID32 = (ID32 & 0xFFFF_0000) | value;
-    }
-
-    public override ushort SID16
-    {
-        get => (ushort)(ID32 >> 16);
-        set => ID32 = (ID32 & 0x0000_FFFF) | ((uint)value << 16);
-    }
-
-    public override byte Gender
-    {
-        // mystatus.sex is false for female.
-        get => ReadBool(MyStatus?["sex"], false) ? (byte)0 : (byte)1;
-        set
-        {
-            if (MyStatus is { } status)
-                status["sex"] = value == 0;
-        }
-    }
-
-    public override int Language
-    {
-        get => ReadInt(PlayerConfig?["msg_lang_id"], 2);
-        set
-        {
-            if (PlayerConfig is { } config)
-                config["msg_lang_id"] = value;
-        }
-    }
-
-    public override GameVersion Version
-    {
-        get => ReadInt(MyStatus?["rom_code"], 0) == 1 ? GameVersion.SP : GameVersion.BD;
-        set
-        {
-            if (MyStatus is { } status)
-                status["rom_code"] = value == GameVersion.SP ? 1 : 0;
-        }
-    }
+    public override string OT { get => Trainer.OT; set => Trainer.OT = value; }
+    public override uint ID32 { get => Trainer.ID32; set => Trainer.ID32 = value; }
+    public override ushort TID16 { get => Trainer.TID16; set => Trainer.TID16 = value; }
+    public override ushort SID16 { get => Trainer.SID16; set => Trainer.SID16 = value; }
+    public override byte Gender { get => Trainer.Gender; set => Trainer.Gender = value; }
+    public override int Language { get => Trainer.Language; set => Trainer.Language = value; }
+    public override uint Money { get => Trainer.Money; set => Trainer.Money = value; }
+    public override int MaxMoney => MyStatus8b.MAX_MONEY;
+    public override GameVersion Version { get => Trainer.Version; set => Trainer.Version = value; }
+    public override int PlayedHours { get => Trainer.PlayedHours; set => Trainer.PlayedHours = value; }
+    public override int PlayedMinutes { get => Trainer.PlayedMinutes; set => Trainer.PlayedMinutes = value; }
+    public override int PlayedSeconds { get => Trainer.PlayedSeconds; set => Trainer.PlayedSeconds = value; }
+    public string RivalName { get => Trainer.RivalName; set => Trainer.RivalName = value; }
+    public short ZoneID { get => Trainer.ZoneID; set => Trainer.ZoneID = value; }
+    public float TimeScale { get => Trainer.TimeScale; set => Trainer.TimeScale = value; }
 
     public override bool IsVersionValid() => Version is GameVersion.BD or GameVersion.SP;
 
