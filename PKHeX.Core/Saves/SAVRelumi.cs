@@ -41,6 +41,7 @@ public sealed class SAVRelumi : SaveFile
     public SAVRelumi(JsonObject root) : base(new byte[SlotBufferSize])
     {
         Root = root;
+        Zukan = new ZukanRelumi(this);
         initialSlots = new byte[SlotBufferSize];
         Initialize();
         LoadSlots();
@@ -50,6 +51,7 @@ public sealed class SAVRelumi : SaveFile
     private SAVRelumi(JsonObject root, byte[] slots, byte[] initial) : base(slots)
     {
         Root = root;
+        Zukan = new ZukanRelumi(this);
         initialSlots = initial;
         Initialize();
     }
@@ -260,6 +262,8 @@ public sealed class SAVRelumi : SaveFile
 
     public override byte Generation => 8;
     public override EntityContext Context => EntityContext.Gen8b;
+    public override bool HasPokeDex => true;
+    public ZukanRelumi Zukan { get; }
     public override IPersonalTable Personal => PersonalTable.Relumi;
 
     public override int SIZE_STORED => PokeCrypto.SIZE_8STORED;
@@ -303,8 +307,11 @@ public sealed class SAVRelumi : SaveFile
         pb8.RefreshChecksum();
     }
 
-    // Pokédex and record blocks are not wired yet; keep slot writes from touching those JSON blocks.
-    protected override void SetDex(PKM pk) { }
+    protected override void SetDex(PKM pk) => Zukan.SetDex(pk);
+    public override bool GetSeen(ushort species) => Zukan.GetSeen(species);
+    public override bool GetCaught(ushort species) => Zukan.GetCaught(species);
+
+    // Record block is not wired yet; keep slot writes from touching that JSON block.
     protected override void SetRecord(PKM pk) { }
 
     public override int GetPartyOffset(int slot) => SIZE_PARTY * slot;

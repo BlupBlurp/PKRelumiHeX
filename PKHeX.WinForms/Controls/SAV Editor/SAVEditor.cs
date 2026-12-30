@@ -848,6 +848,7 @@ public partial class SAVEditor : UserControl, ISlotViewer<PictureBox>, ISaveFile
             SAV7b b7 => new SAV_PokedexGG(b7),
             SAV8SWSH swsh => new SAV_PokedexSWSH(swsh),
             SAV8BS bs => new SAV_PokedexBDSP(bs),
+            SAVRelumi relumi => new SAV_PokedexBDSP(relumi),
             SAV8LA la => new SAV_PokedexLA(la),
             SAV9SV sv => sv.SaveRevision == 0 ? new SAV_PokedexSV(sv) : new SAV_PokedexSVKitakami(sv),
             SAV9ZA za => new SAV_Pokedex9a(za),

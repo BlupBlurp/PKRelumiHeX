@@ -412,8 +412,12 @@ public class RelumiEditTests
         JsonNode.DeepEquals(exported["lumi"]!["settings"], original["lumi"]!["settings"]).Should().BeTrue();
         JsonNode.DeepEquals(exported["lumi"]!["ayou"], original["lumi"]!["ayou"]).Should().BeTrue();
         JsonNode.DeepEquals(exported["lumi"]!["playerColorVariation"], original["lumi"]!["playerColorVariation"]).Should().BeTrue();
-        JsonNode.DeepEquals(exported["lumi"]!["dexForms"], original["lumi"]!["dexForms"]).Should().BeTrue();
-        JsonNode.DeepEquals(exportedSave["zukanData"], origSave["zukanData"]).Should().BeTrue();
+        // W6: slot writes update the Pokédex, so only the protected blocks and unrelated blocks stay untouched.
+        var dexForms = exported["lumi"]!["dexForms"]!.AsArray();
+        var entry = dexForms[1000 - 1]!.AsObject();
+        var flags = entry["regularFlags"]!.AsArray().Count > 0 ? entry["regularFlags"]!.AsArray() : entry["shinyFlags"]!.AsArray();
+        flags.Should().ContainSingle().Which!.GetValue<int>().Should().Be(1);
+        exportedSave["zukanData"]!["get_status"]![1000 - 1]!.GetValue<int>().Should().Be(3);
         JsonNode.DeepEquals(exportedSave["saveItem"], origSave["saveItem"]).Should().BeTrue();
 
         SaveUtil.TryGetSaveFile(output, out var reloaded).Should().BeTrue();
