@@ -8,18 +8,22 @@ namespace PKHeX.WinForms;
 
 public partial class SAV_SealStickers8b : Form
 {
-    private readonly SAV8BS SAV;
+    private readonly ISealList8b SAV;
     private readonly IReadOnlyList<SealSticker8b> AllItems;
 
     private readonly string[] ItemNames = Util.GetStringList("stickers", Main.CurrentLanguage);
 
-    public SAV_SealStickers8b(SAV8BS sav)
+    public SAV_SealStickers8b(SAV8BS sav) : this(sav.SealList) { }
+
+    public SAV_SealStickers8b(SAVRelumi sav) : this(sav.SealList) { }
+
+    private SAV_SealStickers8b(ISealList8b items)
     {
         InitializeComponent();
         WinFormsUtil.TranslateInterface(this, Main.CurrentLanguage);
-        SAV = sav;
+        SAV = items;
 
-        AllItems = SAV.SealList.ReadItems();
+        AllItems = SAV.ReadItems();
         Setup(AllItems.Count(z => z.Index < ItemNames.Length && ItemNames[z.Index].Length != 0));
         LoadItems(AllItems);
     }
@@ -154,7 +158,7 @@ public partial class SAV_SealStickers8b : Form
     private void B_Save_Click(object sender, EventArgs e)
     {
         SaveItems(AllItems);
-        SAV.SealList.WriteItems(AllItems);
+        SAV.WriteItems(AllItems);
         Close();
     }
 }

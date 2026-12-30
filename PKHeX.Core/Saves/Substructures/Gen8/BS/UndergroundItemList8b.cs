@@ -6,7 +6,7 @@ namespace PKHeX.Core;
 /// <summary>
 /// 2ED4
 /// </summary>
-public sealed class UndergroundItemList8b(SAV8BS sav, Memory<byte> raw) : SaveBlock<SAV8BS>(sav, raw)
+public sealed class UndergroundItemList8b(SAV8BS sav, Memory<byte> raw) : SaveBlock<SAV8BS>(sav, raw), IUndergroundItems8b
 {
     public const int ItemSaveSize = 999;
     public const int ItemMaxCount = 999;

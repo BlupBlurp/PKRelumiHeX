@@ -7,7 +7,7 @@ namespace PKHeX.Core;
 /// Array storing all the seal sticker counts the player has collected.
 /// </summary>
 /// <remarks>size: 0x960</remarks>
-public sealed class SealList8b(SAV8BS sav, Memory<byte> raw) : SaveBlock<SAV8BS>(sav, raw)
+public sealed class SealList8b(SAV8BS sav, Memory<byte> raw) : SaveBlock<SAV8BS>(sav, raw), ISealList8b
 {
     public const int SealSaveSize = 200;
     public const int SealMaxCount = 99;

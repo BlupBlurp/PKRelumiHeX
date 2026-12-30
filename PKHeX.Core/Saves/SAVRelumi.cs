@@ -73,6 +73,11 @@ public sealed class SAVRelumi : SaveFile, ITrainerStatRecord, IBoxDetailName, IB
         EventWork = new EventWorkRelumi(this);
         Records = new RecordRelumi(this);
         BattleTrainer = new BattleTrainerRelumi(this);
+        Underground = new UndergroundRelumi(this);
+        SealList = new SealListRelumi(this);
+        BallDeco = new BallDecoRelumi(this);
+        Poffins = new PoffinRelumi(this);
+        Misc = new MiscRelumi(this);
     }
 
     private void Initialize()
@@ -181,6 +186,23 @@ public sealed class SAVRelumi : SaveFile, ITrainerStatRecord, IBoxDetailName, IB
         if (value.TryGetValue<ulong>(out var direct))
             return direct;
         return value.TryGetValue<long>(out var signed) ? unchecked((ulong)signed) : fallback;
+    }
+
+    internal static long ReadInt64(JsonNode? node, long fallback)
+    {
+        if (node is not JsonValue value)
+            return fallback;
+        if (value.TryGetValue<JsonElement>(out var element))
+        {
+            if (element.ValueKind != JsonValueKind.Number)
+                return fallback;
+            if (element.TryGetInt64(out var l))
+                return l;
+            return element.TryGetUInt64(out var u) ? unchecked((long)u) : fallback;
+        }
+        if (value.TryGetValue<long>(out var direct))
+            return direct;
+        return value.TryGetValue<ulong>(out var wide) ? unchecked((long)wide) : fallback;
     }
 
     internal static uint ReadUInt32(JsonNode? node, uint fallback)
@@ -412,6 +434,11 @@ public sealed class SAVRelumi : SaveFile, ITrainerStatRecord, IBoxDetailName, IB
     public EventWorkRelumi EventWork { get; private set; } = null!;
     public RecordRelumi Records { get; private set; } = null!;
     public BattleTrainerRelumi BattleTrainer { get; private set; } = null!;
+    public UndergroundRelumi Underground { get; private set; } = null!;
+    public SealListRelumi SealList { get; private set; } = null!;
+    public BallDecoRelumi BallDeco { get; private set; } = null!;
+    public PoffinRelumi Poffins { get; private set; } = null!;
+    public MiscRelumi Misc { get; private set; } = null!;
 
     public override int CurrentBox { get => BoxLayout.CurrentBox; set => BoxLayout.CurrentBox = value; }
     public override int BoxesUnlocked { get => BoxLayout.BoxesUnlocked; set => BoxLayout.BoxesUnlocked = value; }

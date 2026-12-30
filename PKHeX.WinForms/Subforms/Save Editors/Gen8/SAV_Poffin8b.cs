@@ -7,19 +7,23 @@ namespace PKHeX.WinForms;
 
 public partial class SAV_Poffin8b : Form
 {
-    private readonly SAV8BS SAV;
+    private readonly IPoffinList8b SAV;
     private readonly IReadOnlyList<Poffin8b> AllItems;
 
     private readonly string[] ItemNames = Util.GetStringList("poffin8b", Main.CurrentLanguage);
 
-    public SAV_Poffin8b(SAV8BS sav)
+    public SAV_Poffin8b(SAV8BS sav) : this(sav.Poffins) { }
+
+    public SAV_Poffin8b(SAVRelumi sav) : this(sav.Poffins) { }
+
+    private SAV_Poffin8b(IPoffinList8b poffins)
     {
         InitializeComponent();
         WinFormsUtil.TranslateInterface(this, Main.CurrentLanguage);
-        SAV = sav;
+        SAV = poffins;
 
         ItemNames[0] = GameInfo.Strings.Item[0];
-        AllItems = SAV.Poffins.GetPoffins();
+        AllItems = SAV.GetPoffins();
         Setup(PoffinSaveData8b.COUNT_POFFIN);
         LoadItems(AllItems);
     }
@@ -226,7 +230,7 @@ public partial class SAV_Poffin8b : Form
     private void B_Save_Click(object sender, EventArgs e)
     {
         SaveItems(AllItems);
-        SAV.Poffins.SetPoffins(AllItems);
+        SAV.SetPoffins(AllItems);
         Close();
     }
 }

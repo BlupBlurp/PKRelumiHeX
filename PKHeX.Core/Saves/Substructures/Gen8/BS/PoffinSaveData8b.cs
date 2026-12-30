@@ -11,7 +11,7 @@ namespace PKHeX.Core;
 /// </summary>
 /// <remarks>size: 0x644</remarks>
 [TypeConverter(typeof(ExpandableObjectConverter))]
-public sealed class PoffinSaveData8b(SAV8BS sav, Memory<byte> raw) : SaveBlock<SAV8BS>(sav, raw)
+public sealed class PoffinSaveData8b(SAV8BS sav, Memory<byte> raw) : SaveBlock<SAV8BS>(sav, raw), IPoffinList8b
 {
     // structure:
     // PoffinData[] Poffins;

@@ -868,6 +868,7 @@ public partial class SAVEditor : UserControl, ISlotViewer<PictureBox>, ISaveFile
             SAV4 sav4 => new SAV_Misc4(sav4),
             SAV5 sav5 => new SAV_Misc5(sav5),
             SAV8BS bs => new SAV_Misc8b(bs),
+            SAVRelumi relumi => new SAV_MiscRelumi(relumi),
             _ => (Form?)null,
         };
         form?.ShowDialog();
@@ -1347,18 +1348,18 @@ public partial class SAVEditor : UserControl, ISlotViewer<PictureBox>, ISaveFile
         B_OtherSlots.Visible = sav is SAV1StadiumJ or SAV1Stadium or SAV2Stadium;
         B_OpenTrainerInfo.Visible = sav.HasParty || SAV is SAV7b; // Box RS
         B_OpenItemPouch.Visible = (sav.HasParty && SAV is not SAV4BR) || SAV is SAV7b; // Box RS & Battle Revolution
-        B_OpenMiscEditor.Visible = sav is SAV2 { Version: GameVersion.C } or SAV3 or SAV4 or SAV5 or SAV8BS;
+        B_OpenMiscEditor.Visible = sav is SAV2 { Version: GameVersion.C } or SAV3 or SAV4 or SAV5 or SAV8BS or SAVRelumi;
         B_Roamer.Visible = sav is SAV3 or SAV6XY;
 
         B_OpenGiftRibbons.Visible = sav is IGiftRibbons;
         B_OpenHoneyTreeEditor.Visible = sav is SAV4Sinnoh;
-        B_OpenUGSEditor.Visible = sav is SAV4Sinnoh or SAV8BS;
+        B_OpenUGSEditor.Visible = sav is SAV4Sinnoh or SAV8BS or SAVRelumi;
         B_OpenGeonetEditor.Visible = sav is SAV4;
         B_OpenGlobalLink.Visible = B_OpenUnityTowerEditor.Visible = sav is SAV5;
         B_OpenJoinAvenueEditor.Visible = B_OpenMedalsEditor.Visible = sav is SAV5B2W2;
         B_OpenChatterEditor.Visible = sav is SAV4 or SAV5;
         B_OpenBattlePass.Visible = B_OpenGear.Visible = sav is SAV4BR;
-        B_OpenSealStickers.Visible = B_Poffins.Visible = sav is SAV8BS;
+        B_OpenSealStickers.Visible = B_Poffins.Visible = sav is SAV8BS or SAVRelumi;
         B_OpenApricorn.Visible = sav is SAV4HGSS;
         B_OpenPokeathlon.Visible = B_OpenSafariZone.Visible = sav is SAV4HGSS;
         B_OpenRTCEditor.Visible = (sav.Generation == 2 && sav is not SAV2Stadium) || sav is SAV3 { SmallBlock: ISaveBlock3SmallHoenn };
@@ -1445,6 +1446,8 @@ public partial class SAVEditor : UserControl, ISlotViewer<PictureBox>, ISaveFile
             form = new SAV_Underground(s);
         else if (SAV is SAV8BS bs)
             form = new SAV_Underground8b(bs);
+        else if (SAV is SAVRelumi relumi)
+            form = new SAV_Underground8b(relumi);
         else
             return;
         form.ShowDialog();
@@ -1453,18 +1456,24 @@ public partial class SAVEditor : UserControl, ISlotViewer<PictureBox>, ISaveFile
 
     private void B_OpenSealStickers_Click(object sender, EventArgs e)
     {
-        if (SAV is not SAV8BS bs)
-            return;
-        using var form = new SAV_SealStickers8b(bs);
-        form.ShowDialog();
+        using var form = SAV switch
+        {
+            SAV8BS bs => new SAV_SealStickers8b(bs),
+            SAVRelumi relumi => new SAV_SealStickers8b(relumi),
+            _ => null,
+        };
+        form?.ShowDialog();
     }
 
     private void B_Poffins_Click(object sender, EventArgs e)
     {
-        if (SAV is not SAV8BS bs)
-            return;
-        using var form = new SAV_Poffin8b(bs);
-        form.ShowDialog();
+        using var form = SAV switch
+        {
+            SAV8BS bs => new SAV_Poffin8b(bs),
+            SAVRelumi relumi => new SAV_Poffin8b(relumi),
+            _ => null,
+        };
+        form?.ShowDialog();
     }
 
     private void B_FestivalPlaza_Click(object sender, EventArgs e)

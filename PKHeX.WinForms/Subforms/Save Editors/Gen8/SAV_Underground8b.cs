@@ -8,18 +8,22 @@ namespace PKHeX.WinForms;
 
 public partial class SAV_Underground8b : Form
 {
-    private readonly SAV8BS SAV;
+    private readonly IUndergroundItems8b SAV;
     private readonly IReadOnlyList<UndergroundItem8b> AllItems;
 
     private readonly string[] ItemNames = Util.GetStringList("ug_item", Main.CurrentLanguage);
 
-    public SAV_Underground8b(SAV8BS sav)
+    public SAV_Underground8b(SAV8BS sav) : this(sav.Underground) { }
+
+    public SAV_Underground8b(SAVRelumi sav) : this(sav.Underground) { }
+
+    private SAV_Underground8b(IUndergroundItems8b items)
     {
         InitializeComponent();
         WinFormsUtil.TranslateInterface(this, Main.CurrentLanguage);
-        SAV = sav;
+        SAV = items;
 
-        AllItems = SAV.Underground.ReadItems();
+        AllItems = SAV.ReadItems();
         Setup(AllItems.Count(z => z.Type != UgItemType.None));
         LoadItems(AllItems);
     }
@@ -158,7 +162,7 @@ public partial class SAV_Underground8b : Form
     private void B_Save_Click(object sender, EventArgs e)
     {
         SaveItems(AllItems);
-        SAV.Underground.WriteItems(AllItems);
+        SAV.WriteItems(AllItems);
         Close();
     }
 }
