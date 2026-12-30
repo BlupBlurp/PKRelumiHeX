@@ -18,12 +18,12 @@ public partial class SAV_TrainerRelumi : Form
 
     private RenderedString TB_OTName = null!;
     private RenderedString TB_Rival = null!;
-    private MaskedTextBox MT_TID = null!;
-    private MaskedTextBox MT_SID = null!;
-    private MaskedTextBox MT_Money = null!;
-    private MaskedTextBox MT_Hours = null!;
-    private MaskedTextBox MT_Minutes = null!;
-    private MaskedTextBox MT_Seconds = null!;
+    private NumericUpDown NUD_TID = null!;
+    private NumericUpDown NUD_SID = null!;
+    private NumericUpDown NUD_Money = null!;
+    private NumericUpDown NUD_Hours = null!;
+    private NumericUpDown NUD_Minutes = null!;
+    private NumericUpDown NUD_Seconds = null!;
     private ComboBox CB_Gender = null!;
     private ComboBox CB_Language = null!;
     private NumericUpDown NUD_RegionCode = null!;
@@ -70,9 +70,7 @@ public partial class SAV_TrainerRelumi : Form
         if (!Main.Unicode)
             TB_OTName.DisableInGameFont = TB_Rival.DisableInGameFont = true;
 
-        B_MaxCash.Click += (_, _) => MT_Money.Text = SAV.MaxMoney.ToString();
-        MT_Minutes.TextChanged += Change255;
-        MT_Seconds.TextChanged += Change255;
+        B_MaxCash.Click += (_, _) => NUD_Money.Value = SAV.MaxMoney;
 
         CB_Gender.Items.Clear();
         CB_Gender.Items.AddRange([.. Main.GenderSymbols.Take(2)]); // m/f depending on unicode selection
@@ -95,12 +93,14 @@ public partial class SAV_TrainerRelumi : Form
 
         TB_OTName = new RenderedString { Name = "TB_OTName", DisplayContext = SAV.Context, MaxLength = SAV.MaxStringLengthTrainer, Width = 150 };
         TB_Rival = new RenderedString { Name = "TB_Rival", DisplayContext = SAV.Context, MaxLength = SAV.MaxStringLengthTrainer, Width = 150 };
-        MT_TID = CreateMasked("MT_TID", "00000");
-        MT_SID = CreateMasked("MT_SID", "00000");
-        MT_Money = CreateMasked("MT_Money", "0000000");
-        MT_Hours = CreateMasked("MT_Hours", "00000");
-        MT_Minutes = CreateMasked("MT_Minutes", "00");
-        MT_Seconds = CreateMasked("MT_Seconds", "00");
+        // Use NumericUpDown instead of MaskedTextBox; MaskedTextBox resolves the current culture name and fails on some locales.
+        NUD_TID = CreateNumeric("NUD_TID", 0, ushort.MaxValue);
+        NUD_SID = CreateNumeric("NUD_SID", 0, ushort.MaxValue);
+        NUD_Money = CreateNumeric("NUD_Money", 0, SAV.MaxMoney);
+        NUD_Hours = CreateNumeric("NUD_Hours", 0, ushort.MaxValue);
+        NUD_Minutes = CreateNumeric("NUD_Minutes", 0, 59);
+        NUD_Seconds = CreateNumeric("NUD_Seconds", 0, 59);
+        NUD_Hours.Width = NUD_Minutes.Width = NUD_Seconds.Width = 60;
         CB_Gender = CreateCombo("CB_Gender");
         CB_Language = CreateCombo("CB_Language");
 
@@ -163,8 +163,8 @@ public partial class SAV_TrainerRelumi : Form
         var trainerTable = CreateFieldTable(2);
         AddRow(trainerTable, "L_TrainerName", "Trainer Name:", TB_OTName);
         AddRow(trainerTable, "L_RivalName", "Rival Name:", TB_Rival);
-        AddRow(trainerTable, "L_TID", "TID16:", MT_TID);
-        AddRow(trainerTable, "L_SID", "SID16:", MT_SID);
+        AddRow(trainerTable, "L_TID", "TID16:", NUD_TID);
+        AddRow(trainerTable, "L_SID", "SID16:", NUD_SID);
         AddRow(trainerTable, "L_Money", "Money:", MakeMoneyPanel());
         AddRow(trainerTable, "L_Gender", "Gender:", CB_Gender);
         AddRow(trainerTable, "L_Language", "Language:", CB_Language);
@@ -248,7 +248,7 @@ public partial class SAV_TrainerRelumi : Form
     private Control MakeMoneyPanel()
     {
         var panel = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0) };
-        panel.Controls.Add(MT_Money);
+        panel.Controls.Add(NUD_Money);
         panel.Controls.Add(B_MaxCash);
         return panel;
     }
@@ -257,11 +257,11 @@ public partial class SAV_TrainerRelumi : Form
     {
         var panel = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0) };
         panel.Controls.Add(MakeLabel("L_Hours", "Hrs:"));
-        panel.Controls.Add(MT_Hours);
+        panel.Controls.Add(NUD_Hours);
         panel.Controls.Add(MakeLabel("L_Minutes", "Min:"));
-        panel.Controls.Add(MT_Minutes);
+        panel.Controls.Add(NUD_Minutes);
         panel.Controls.Add(MakeLabel("L_Seconds", "Sec:"));
-        panel.Controls.Add(MT_Seconds);
+        panel.Controls.Add(NUD_Seconds);
         return panel;
     }
 
@@ -271,14 +271,6 @@ public partial class SAV_TrainerRelumi : Form
         Text = text,
         AutoSize = true,
         Anchor = AnchorStyles.Left,
-    };
-
-    private static MaskedTextBox CreateMasked(string name, string mask) => new()
-    {
-        Name = name,
-        Mask = mask,
-        TextAlign = HorizontalAlignment.Center,
-        Width = 100,
     };
 
     private static ComboBox CreateCombo(string name) => new()
@@ -363,9 +355,9 @@ public partial class SAV_TrainerRelumi : Form
     {
         TB_OTName.Text = SAV.OT;
         TB_Rival.Text = SAV.RivalName;
-        MT_TID.Text = SAV.TID16.ToString("00000");
-        MT_SID.Text = SAV.SID16.ToString("00000");
-        MT_Money.Text = SAV.Money.ToString();
+        SetNud(NUD_TID, SAV.TID16);
+        SetNud(NUD_SID, SAV.SID16);
+        SetNud(NUD_Money, SAV.Money);
         CB_Gender.SelectedIndex = SAV.Gender;
         CB_Language.SelectedValue = SAV.Language;
 
@@ -378,9 +370,9 @@ public partial class SAV_TrainerRelumi : Form
         SetNud(NUD_FollowIndex, Trainer.FollowIndex);
         CHK_DSPlayer.Checked = Trainer.DSPlayer;
 
-        MT_Hours.Text = SAV.PlayedHours.ToString();
-        MT_Minutes.Text = SAV.PlayedMinutes.ToString();
-        MT_Seconds.Text = SAV.PlayedSeconds.ToString();
+        SetNud(NUD_Hours, SAV.PlayedHours);
+        SetNud(NUD_Minutes, SAV.PlayedMinutes);
+        SetNud(NUD_Seconds, SAV.PlayedSeconds);
 
         SetNud(NUD_ZoneID, SAV.ZoneID);
         SetNud(NUD_GridX, Trainer.X);
@@ -419,9 +411,9 @@ public partial class SAV_TrainerRelumi : Form
         if (SAV.RivalName != TB_Rival.Text)
             SAV.RivalName = TB_Rival.Text;
 
-        SAV.TID16 = (ushort)Util.ToUInt32(MT_TID.Text);
-        SAV.SID16 = (ushort)Util.ToUInt32(MT_SID.Text);
-        SAV.Money = Util.ToUInt32(MT_Money.Text);
+        SAV.TID16 = (ushort)NUD_TID.Value;
+        SAV.SID16 = (ushort)NUD_SID.Value;
+        SAV.Money = (uint)NUD_Money.Value;
         SAV.Gender = (byte)CB_Gender.SelectedIndex;
         SAV.Language = WinFormsUtil.GetIndex(CB_Language);
 
@@ -434,9 +426,9 @@ public partial class SAV_TrainerRelumi : Form
         Trainer.FollowIndex = (int)NUD_FollowIndex.Value;
         Trainer.DSPlayer = CHK_DSPlayer.Checked;
 
-        SAV.PlayedHours = ushort.TryParse(MT_Hours.Text, out var hours) ? hours : 0;
-        SAV.PlayedMinutes = (ushort.TryParse(MT_Minutes.Text, out var minutes) ? minutes : 0) % 60;
-        SAV.PlayedSeconds = (ushort.TryParse(MT_Seconds.Text, out var seconds) ? seconds : 0) % 60;
+        SAV.PlayedHours = (int)NUD_Hours.Value;
+        SAV.PlayedMinutes = (int)NUD_Minutes.Value;
+        SAV.PlayedSeconds = (int)NUD_Seconds.Value;
 
         SAV.ZoneID = (short)NUD_ZoneID.Value;
         Trainer.X = (int)NUD_GridX.Value;
@@ -462,16 +454,6 @@ public partial class SAV_TrainerRelumi : Form
         Trainer.CameraShakeOfFossil = CHK_CameraShakeOfFossil.Checked;
         Trainer.AutoReport = CHK_AutoReport.Checked;
         Trainer.ShowNicknames = CHK_ShowNicknames.Checked;
-    }
-
-    private void Change255(object? sender, EventArgs e)
-    {
-        if (sender is not MaskedTextBox box)
-            return;
-        if (box.Text.Length == 0)
-            box.Text = "0";
-        if (Util.ToInt32(box.Text) > 255)
-            box.Text = "255";
     }
 
     private void B_Cancel_Click(object? sender, EventArgs e) => Close();
