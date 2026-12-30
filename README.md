@@ -1,6 +1,11 @@
 PKHeX
 =====
 `dotnet publish PKHeX.WinForms/PKHeX.WinForms.csproj -c Release -p:EnableWindowsTargeting=true`
+```
+Directory.Build.props
+git tag 26.12.30
+git push origin 26.12.30
+```
 <div>
   <span>English</span> / <a href=".github/README-es.md">Español</a> / <a href=".github/README-fr.md">Français</a> / <a href=".github/README-de.md">Deutsch</a> / <a href=".github/README-it.md">Italiano</a> / <a href=".github/README-ja.md">日本語</a> / <a href=".github/README-ko.md">한국어</a> / <a href=".github/README-zh-Hans.md">简体中文</a> / <a href=".github/README-zh-Hant.md">繁體中文</a>
 </div>
