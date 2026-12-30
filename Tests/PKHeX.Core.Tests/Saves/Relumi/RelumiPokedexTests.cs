@@ -474,6 +474,39 @@ public class RelumiPokedexTests
     }
 
     [Fact]
+    public void CompleteDexMarksShinyFormsAndShinyGenderFlags()
+    {
+        var sav = Load(CreateMinimalRoot());
+        sav.Zukan.CompleteDex();
+
+        sav.CaughtCount.Should().Be(MaxSpecies);
+        sav.Zukan.GetState(150).Should().Be(ZukanState8b.Caught);
+        GetStatus(Export(sav))[150 - 1]!.GetValue<int>().Should().Be(3);
+
+        var exported = Export(sav);
+        FormFlags(exported, 150, false).Select(n => n!.GetValue<int>()).Should().Equal(1, 1, 1, 1, 1, 1, 1);
+        FormFlags(exported, 150, true).Select(n => n!.GetValue<int>()).Should().Equal(1, 1, 1, 1, 1, 1, 1);
+        FormFlags(exported, 906, false).Select(n => n!.GetValue<int>()).Should().Equal(1);
+        FormFlags(exported, 906, true).Select(n => n!.GetValue<int>()).Should().Equal(1);
+
+        sav.Zukan.GetGenderFlags(150, out var m, out var f, out var ms, out var fs);
+        m.Should().BeTrue();
+        f.Should().BeTrue();
+        ms.Should().BeTrue();
+        fs.Should().BeTrue();
+        var data = SaveData(exported)["zukanData"]!.AsObject();
+        data["male_color_flag"]![150 - 1]!.GetValue<bool>().Should().BeTrue();
+        data["female_color_flag"]![150 - 1]!.GetValue<bool>().Should().BeTrue();
+
+        var reloaded = Load(exported);
+        reloaded.Zukan.GetHasFormFlag(150, 6, true).Should().BeTrue();
+        reloaded.Zukan.GetHasFormFlag(150, 6, false).Should().BeTrue();
+        reloaded.Zukan.GetGenderFlags(25, out _, out _, out var ms25, out var fs25);
+        ms25.Should().BeTrue();
+        fs25.Should().BeTrue();
+    }
+
+    [Fact]
     public void MissingBlocksAreCreatedOnlyWhenEdited()
     {
         var sav = Load(CreateMinimalRoot());

@@ -13,7 +13,7 @@ public sealed class BoxLayoutRelumi : IBoxDetailName, IBoxDetailWallpaper
     public const int TeamSlotCount = 6;
     public const int BoxNameMaxLength = 17;
     public const int TeamNameMaxLength = 11;
-    public const int WallpaperCount = 32;
+    public const int WallpaperCount = 40; // 32 BDSP designs plus 8 Relumi box designs.
     private const int TeamPosNone = 0xFFFF;
 
     private readonly SAVRelumi SAV;

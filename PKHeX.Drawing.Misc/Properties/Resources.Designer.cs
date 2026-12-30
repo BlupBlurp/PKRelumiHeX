@@ -8729,5 +8729,405 @@ namespace PKHeX.Drawing.Misc.Properties {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_01 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_01", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_02 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_02", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_03 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_03", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_04 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_04", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_05 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_05", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_06 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_06", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_07 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_07", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_08 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_08", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_09 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_09", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_10 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_10", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_11 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_11", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_12 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_12", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_13 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_13", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_14 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_14", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_15 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_15", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_16 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_16", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_17 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_17", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_18 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_18", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_19 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_19", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_20 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_20", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_21 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_21", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_22 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_22", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_23 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_23", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_24 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_24", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_25 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_25", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_26 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_26", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_27 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_27", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_28 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_28", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_29 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_29", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_30 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_30", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_31 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_31", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_32 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_33 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_33", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_34 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_34", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_35 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_35", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_36 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_36", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_37 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_37", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_38 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_38", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_39 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_39", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rbox_pl_box_01_40 {
+            get {
+                object obj = ResourceManager.GetObject("rbox_pl_box_01_40", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

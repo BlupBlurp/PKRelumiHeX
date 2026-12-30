@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Generate Relumi Pokémon, item and ball sprites for PKHeX.Drawing.PokeSprite from the ReLumi assets.
+"""Generate Relumi Pokémon, item, ball and box sprites from the ReLumi assets.
 
 Reads the Relumi personal table and the extracted game sprites under GameData/sprites,
 resizes every Relumi Pokémon form (normal and shiny) to the PKHeX 68x56 frame, creates
 a 32x32 Relumi icon for every item and a 20x20 Relumi sprite for every ball, and
 registers everything in Resources.resx and Resources.Designer.cs under Relumi-only
-resource names so vanilla saves keep their existing sprites.
+resource names so vanilla saves keep their existing sprites. Also copies the 40 Relumi
+box designs (box_pl_box_01_01..40) into PKHeX.Drawing.Misc as 576x486 wallpapers.
 
 Run from the repo root:
     python3 tools/relumi_sprites.py
@@ -22,6 +23,11 @@ IMG_ROOT = os.path.join(REPO_ROOT, "PKHeX.Drawing.PokeSprite", "Resources", "img
 RESX_PATH = os.path.join(REPO_ROOT, "PKHeX.Drawing.PokeSprite", "Properties", "Resources.resx")
 DESIGNER_PATH = os.path.join(REPO_ROOT, "PKHeX.Drawing.PokeSprite", "Properties", "Resources.Designer.cs")
 PERSONAL_PATH = os.path.join(REPO_ROOT, "PKHeX.Core", "Resources", "byte", "personal", "personal_relumi")
+MISC_IMG_ROOT = os.path.join(REPO_ROOT, "PKHeX.Drawing.Misc", "Resources", "img", "box", "relumi")
+MISC_RESX_PATH = os.path.join(REPO_ROOT, "PKHeX.Drawing.Misc", "Properties", "Resources.resx")
+MISC_DESIGNER_PATH = os.path.join(REPO_ROOT, "PKHeX.Drawing.Misc", "Properties", "Resources.Designer.cs")
+BOX_DESIGN_COUNT = 40
+BOX_SPRITE_SIZE = (576, 486)  # same size as the existing box_wpNNbdsp wallpapers
 
 PERSONAL_SIZE = 0x44
 MAX_SPECIES = 1025
@@ -117,6 +123,12 @@ def resize_item_sprite(path, size):
         return image.convert("RGBA").resize((size, size), Image.LANCZOS)
 
 
+def resize_box_sprite(path):
+    """Scale a 596x505 game box design to the PKHeX box wallpaper size."""
+    with Image.open(path) as image:
+        return image.convert("RGBA").resize(BOX_SPRITE_SIZE, Image.LANCZOS)
+
+
 def resource_filename(name):
     """Convert a resource name to the PKHeX file name convention (r_150_3 -> r_150-3.png)."""
     if name.startswith("ritem_"):
@@ -134,7 +146,7 @@ def resx_entry(name, relative_path):
 
 def designer_property(name):
     return (
-        f'        \n'
+        f'\n'
         f'        /// <summary>\n'
         f'        ///   Looks up a localized resource of type System.Drawing.Bitmap.\n'
         f'        /// </summary>\n'
@@ -240,6 +252,44 @@ def main():
         existing.add(name)
         count += 1
     counts.append(("balls", count))
+
+    # Add the Relumi box designs to PKHeX.Drawing.Misc for the 40 selectable wallpapers.
+    misc_resx = open(MISC_RESX_PATH, encoding="utf-8").read()
+    misc_existing = set(re.findall(r'<data name="([^"]+)"', misc_resx))
+    misc_entries = []
+    misc_properties = []
+    count = 0
+    for index in range(1, BOX_DESIGN_COUNT + 1):
+        name = f"rbox_pl_box_01_{index:02d}"
+        if name in misc_existing:
+            continue
+        source = sprites[f"box_pl_box_01_{index:02d}"]
+        image = resize_box_sprite(source)
+        filename = f"{name}.png"
+        output = os.path.join(MISC_IMG_ROOT, filename)
+        os.makedirs(os.path.dirname(output), exist_ok=True)
+        image.save(output)
+        misc_entries.append(resx_entry(name, f"box\\relumi\\{filename}"))
+        misc_properties.append(name)
+        misc_existing.add(name)
+        count += 1
+    counts.append(("box_designs", count))
+
+    if misc_entries:
+        if not misc_resx.endswith("</root>"):
+            raise ValueError("unexpected Resources.resx ending")
+        misc_resx = misc_resx[: -len("</root>")] + "".join(misc_entries) + "</root>"
+        with open(MISC_RESX_PATH, "w", encoding="utf-8", newline="\n") as f:
+            f.write(misc_resx)
+
+        misc_designer = open(MISC_DESIGNER_PATH, encoding="utf-8").read()
+        split = "    }\n}\n"
+        index = misc_designer.rfind(split)
+        if index < 0:
+            raise ValueError("unexpected Resources.Designer.cs ending")
+        misc_designer = misc_designer[:index] + "".join(designer_property(n) for n in misc_properties) + misc_designer[index:]
+        with open(MISC_DESIGNER_PATH, "w", encoding="utf-8", newline="\n") as f:
+            f.write(misc_designer)
 
     if new_entries:
         if not resx.endswith("</root>"):

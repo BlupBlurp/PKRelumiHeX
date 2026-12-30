@@ -137,10 +137,18 @@ public partial class SAV_BoxLayout : Form
             case 7:
                 AddRange(CB_BG, Names[0..16]);
                 return true;
-            case 8 when SAV is SAV8BS or SAVRelumi:
+            case 8 when SAV is SAV8BS:
                 AddRange(CB_BG, Names[0..16]);
                 AddList(CB_BG, [Space, Backyard, Nostalgic, Torchic, Trio, Pikapika, Legend, TeamGalactic]);
                 AddListPt(CB_BG, [Distortion, Contest, Nostalgic, Croagunk, Trio, Pikapika, Legend, TeamGalactic]);
+                return true;
+            case 8 when SAV is SAVRelumi:
+                // Relumi keeps the 32 BDSP wallpaper names and adds 8 custom box designs (33..40).
+                AddRange(CB_BG, Names[0..16]);
+                AddList(CB_BG, [Space, Backyard, Nostalgic, Torchic, Trio, Pikapika, Legend, TeamGalactic]);
+                AddListPt(CB_BG, [Distortion, Contest, Nostalgic, Croagunk, Trio, Pikapika, Legend, TeamGalactic]);
+                for (int i = 33; i <= 40; i++)
+                    CB_BG.Items.Add($"{GetWallpaperPrefix()}{i}");
                 return true;
             case 8:
                 AddPlaceholder(CB_BG, 19);

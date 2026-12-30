@@ -82,6 +82,27 @@ public class RelumiBoxDaycareTests
     }
 
     [Fact]
+    public void RelumiWallpapersCoverAllFortyBoxDesigns()
+    {
+        BoxLayoutRelumi.WallpaperCount.Should().Be(40);
+        var sav = Load(BuildNoBoxDataFixture());
+        sav.SetBoxWallpaper(79, 39);
+        sav.GetBoxWallpaper(79).Should().Be(39);
+
+        var wallpapers = JsonNode.Parse(sav.Write().Span)!["playerWork"]!["_saveData"]!["boxData"]!["wallPaper"]!.AsArray();
+        wallpapers.Count.Should().Be(80);
+        wallpapers[79]!.GetValue<int>().Should().Be(40);
+
+        // New boxData defaults cycle through all 40 designs.
+        var created = Load(BuildNoBoxDataFixture());
+        created.SetBoxName(0, "Edited");
+        var defaults = JsonNode.Parse(created.Write().Span)!["playerWork"]!["_saveData"]!["boxData"]!["wallPaper"]!.AsArray();
+        defaults[0]!.GetValue<int>().Should().Be(1);
+        defaults[39]!.GetValue<int>().Should().Be(40);
+        defaults[40]!.GetValue<int>().Should().Be(1);
+    }
+
+    [Fact]
     public void MissingBoxDataCreatesOnEditAndStaysAbsentOtherwise()
     {
         var sav = Load(BuildNoBoxDataFixture());

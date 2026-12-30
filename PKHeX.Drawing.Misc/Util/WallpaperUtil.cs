@@ -12,6 +12,8 @@ namespace PKHeX.Drawing.Misc;
 /// </summary>
 public static class WallpaperUtil
 {
+    private const int RelumiWallpaperCount = 40;
+
     private static Bitmap DefaultWallpaper => Resources.box_wp16xy;
 
     /// <summary>
@@ -30,6 +32,8 @@ public static class WallpaperUtil
             return GetWallpaperBitmap(DP, box % 16);
         if (sav is not IBoxDetailWallpaper wp)
             return DefaultWallpaper;
+        if (sav is SAVRelumi) // Relumi saves use their own 40 box designs instead of the BDSP wallpapers.
+            return GetRelumiWallpaper(wp.GetBoxWallpaper(box));
         if (sav is SAV9ZA) // City box wallpaper for Lumiose City
             return Resources.box_wp02bdsp;
         if (sav is SAV8LA) // pasture for PLA
@@ -40,6 +44,18 @@ public static class WallpaperUtil
         if (sav is SAV3RSBox rsBox && wallpaper == 20) // My Wallpaper
             DrawMyWallpaper(rsBox, box, ref bitmap);
         return bitmap;
+    }
+
+    // Map a Relumi box wallpaper index to the Relumi box design resource taken from GameData/sprites.
+    private static Bitmap GetRelumiWallpaper(int index)
+    {
+        if ((uint)index < RelumiWallpaperCount)
+        {
+            var name = $"rbox_pl_box_01_{index + 1:00}";
+            if (Resources.ResourceManager.GetObject(name) is Bitmap bitmap)
+                return bitmap;
+        }
+        return DefaultWallpaper;
     }
 
     private static Bitmap GetWallpaperBitmap(GameVersion version, int index)

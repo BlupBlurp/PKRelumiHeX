@@ -2719,4 +2719,124 @@
   <data name="flavorprofile" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\img\misc\flavorprofile.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="rbox_pl_box_01_01" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_01.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_02" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_02.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_03" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_03.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_04" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_04.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_05" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_05.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_06" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_06.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_07" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_07.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_08" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_08.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_09" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_09.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_10" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_10.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_11" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_11.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_12" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_12.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_13" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_13.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_14" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_14.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_15" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_15.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_17" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_17.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_18" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_18.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_19" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_19.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_20" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_20.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_21" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_21.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_22" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_22.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_23" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_23.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_24.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_25" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_25.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_26" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_26.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_27" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_27.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_28" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_28.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_29" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_29.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_30" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_30.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_31" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_31.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_33" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_33.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_34" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_34.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_35" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_35.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_36.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_37" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_37.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_38" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_38.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_39" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_39.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rbox_pl_box_01_40" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\box\relumi\rbox_pl_box_01_40.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

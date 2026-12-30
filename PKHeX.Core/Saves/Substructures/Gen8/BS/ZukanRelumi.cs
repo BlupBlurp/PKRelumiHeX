@@ -480,8 +480,9 @@ public sealed class ZukanRelumi(SAVRelumi sav) : IZukan8bBlock
 
     public void CompleteDex(bool shinyToo = false)
     {
+        // Relumi expects Complete Dex to mark both regular and shiny forms, so always include the shiny dex flags.
         for (ushort species = 1; species <= MaxSpecies; species++)
-            SetDexEntryAll(species, shinyToo);
+            SetDexEntryAll(species, true);
     }
 
     public void CaughtAll(bool shinyToo = false)

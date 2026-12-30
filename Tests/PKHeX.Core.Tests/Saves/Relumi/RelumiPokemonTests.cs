@@ -51,6 +51,9 @@ public class RelumiPokemonTests
             pk.PersonalInfo.Should().NotBeNull();
         }
         party.Select(p => (int)p.Species).Should().Equal(570, 848, 228, 391, 133);
+        // Houndour knows BDSP-move 185, but Relumi Pokémon must never get the dummied-move warning.
+        party[2].Species.Should().Be(228);
+        MoveInfo.IsDummiedMoveAny(party[2]).Should().BeFalse();
     }
 
     [Theory]
@@ -135,6 +138,23 @@ public class RelumiPokemonTests
         la.Parsed.Should().BeFalse();
         la.Valid.Should().BeTrue();
         new LegalityAnalysis(pk).Valid.Should().BeTrue();
+    }
+
+    [Fact]
+    public void DummiedMoveWarningsAreDisabledForPB8R()
+    {
+        const ushort dummied = 185; // dummied in BDSP, valid in Relumi
+        MoveInfo.IsDummiedMove(MoveInfo.GetDummiedMovesHashSet(EntityContext.Gen8b), dummied).Should().BeTrue();
+
+        var relumi = new PB8R { Species = 228, Move1 = dummied };
+        MoveInfo.IsDummiedMove(relumi, dummied).Should().BeFalse();
+        MoveInfo.IsDummiedMove(relumi, 0).Should().BeFalse();
+        MoveInfo.IsDummiedMoveAny(relumi).Should().BeFalse();
+
+        var vanilla = new PB8 { Species = 228, Move1 = dummied };
+        MoveInfo.IsDummiedMove(vanilla, dummied).Should().BeTrue();
+        MoveInfo.IsDummiedMove(vanilla, 0).Should().BeTrue();
+        MoveInfo.IsDummiedMoveAny(vanilla).Should().BeTrue();
     }
 
     [Fact]

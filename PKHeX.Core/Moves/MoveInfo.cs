@@ -94,6 +94,8 @@ public static class MoveInfo
     /// </summary>
     public static bool IsDummiedMove(PKM pk, ushort move)
     {
+        if (pk is PB8R) // Relumi moves are never dummied.
+            return false;
         var context = pk.Context;
         var hashSet = GetDummiedMovesHashSet(context);
         return IsDummiedMove(hashSet, move);
@@ -104,6 +106,8 @@ public static class MoveInfo
     /// </summary>
     public static bool IsDummiedMove(PKM pk, int index)
     {
+        if (pk is PB8R) // Relumi moves are never dummied.
+            return false;
         var context = pk.Context;
         var hashSet = GetDummiedMovesHashSet(context);
         if (hashSet.Length == 0)
@@ -132,6 +136,8 @@ public static class MoveInfo
     /// </summary>
     public static bool IsDummiedMoveAny(PKM pk)
     {
+        if (pk is PB8R) // Relumi moves are never dummied, so the yellow warning icon stays hidden.
+            return false;
         var bitSet = GetDummiedMovesHashSet(pk.Context);
         if (bitSet.Length == 0)
             return false;
