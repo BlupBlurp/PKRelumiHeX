@@ -94,6 +94,17 @@ public sealed class GameDataPB8 : HomeOptional1, IGameDataSide<PB8>, IGameDataSp
         return pk;
     }
 
+    public PB8R ConvertToPKMRelumi(PKH pkh)
+    {
+        var pk = new PB8R();
+        pkh.CopyTo(pk);
+        CopyTo(pk, pkh);
+
+        pk.ResetPartyStats();
+        pk.RefreshChecksum();
+        return pk;
+    }
+
     #endregion
 
     /// <summary> Reconstructive logic to best apply suggested values. </summary>
@@ -105,6 +116,18 @@ public sealed class GameDataPB8 : HomeOptional1, IGameDataSide<PB8>, IGameDataSp
 
         var result = new GameDataPB8();
         result.InitializeFrom(side, pkh);
+        return result;
+    }
+
+    /// <summary> Reconstructive logic for Relumi saves, using the Relumi personal table and learnsets. </summary>
+    public static GameDataPB8? TryCreateRelumi(PKH pkh)
+    {
+        var side = GetNearestNeighbor(pkh);
+        if (side is null)
+            return null;
+
+        var result = new GameDataPB8();
+        result.InitializeFromRelumi(side, pkh);
         return result;
     }
 
@@ -137,5 +160,48 @@ public sealed class GameDataPB8 : HomeOptional1, IGameDataSide<PB8>, IGameDataSp
 
         var level = Experience.GetLevel(pkh.EXP, pi.EXPGrowth);
         this.ResetMoves(pkh.Species, pkh.Form, level, LearnSource8BDSP.Instance, EntityContext.Gen8b);
+    }
+
+    private void InitializeFromRelumi(IGameDataSide side, PKH pkh)
+    {
+        Ball = side.Ball;
+        MetLocation = side.MetLocation;
+        EggLocation = side.EggLocation;
+
+        // PLA ball IDs collide with Relumi's custom balls; fall back to the default Poké Ball instead.
+        if (side is GameDataPA8 && Ball is >= (byte)Core.Ball.Strange and <= (byte)Core.Ball.LAOrigin)
+            Ball = (byte)Core.Ball.Poke;
+
+        if (side is IPokerusStatus p)
+            PokerusState = p.PokerusState;
+        if (side is IGameDataSplitAbility a)
+            AbilityNumber = a.AbilityNumber;
+        else
+            AbilityNumber = 1;
+
+        PopulateFromCoreRelumi(pkh);
+    }
+
+    private void PopulateFromCoreRelumi(PKH pkh)
+    {
+        var pi = PersonalTable.Relumi.GetFormEntry(pkh.Species, pkh.Form);
+        var index = AbilityNumber >> 1;
+        if (index >= pi.AbilityCount)
+            index = 0;
+        Ability = (ushort)pi.GetAbilityAtIndex(index);
+
+        // Build moves from the Relumi level-up learnset and PP table so Gen 9 species keep valid moves.
+        var level = Experience.GetLevel(pkh.EXP, pi.EXPGrowth);
+        Span<ushort> moves = stackalloc ushort[4];
+        RelumiLearnset.GetLearnset(pkh.Species, pkh.Form).SetEncounterMoves(level, moves);
+        Move1 = moves[0];
+        Move2 = moves[1];
+        Move3 = moves[2];
+        Move4 = moves[3];
+        Move1_PPUps = Move2_PPUps = Move3_PPUps = Move4_PPUps = 0;
+        Move1_PP = RelumiStrings.GetMovePP(moves[0]);
+        Move2_PP = RelumiStrings.GetMovePP(moves[1]);
+        Move3_PP = RelumiStrings.GetMovePP(moves[2]);
+        Move4_PP = RelumiStrings.GetMovePP(moves[3]);
     }
 }

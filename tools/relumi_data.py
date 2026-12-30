@@ -5,6 +5,7 @@ Reads the Unity YAML assets from Romhack_Unity and the ball table from the
 ReIlluminated exefs, and writes:
   Resources/byte/personal/personal_relumi            (1489 x 0x44 personal entries)
   Resources/byte/moves/relumi_move_pp                (921 base PP bytes)
+  Resources/byte/learnsets/relumi_lvlmove            (1489 level-up learnsets from WazaOboeTable)
   Resources/byte/items/relumi_item_pockets           (2685 fld_pocket bytes)
   Resources/byte/items/relumi_held_items             (u16 LE IDs of type == 2 items)
   Resources/text/items/text_Items_relumi_en.txt      (2685 English item names)
@@ -58,6 +59,66 @@ def parse_yaml_ints(path, list_key, first_field):
             elif current is not None and re.match(r"^  \w+:", line):
                 break  # next top-level list in the asset
     return entries
+
+
+def parse_wazaoboe(path):
+    """Parse WazaOboeTable level-up move lists; each entry stores [level, move] pairs."""
+    entries = {}
+    order = []
+    in_section = False
+    in_ar = False
+    current_id = None
+    with open(path, encoding="utf-8-sig") as f:
+        for line in f:
+            line = line.rstrip("\r\n")
+            if not in_section:
+                if line == "  WazaOboe:":
+                    in_section = True
+                continue
+            m = re.match(r"^  - id: (-?\d+)$", line)
+            if m:
+                current_id = int(m.group(1))
+                entries[current_id] = []
+                order.append(current_id)
+                in_ar = False
+                continue
+            if current_id is None:
+                continue
+            if line == "    ar: []":
+                in_ar = False
+            elif line == "    ar:":
+                in_ar = True
+            else:
+                m = re.match(r"^    - (-?\d+)$", line)
+                if m and in_ar:
+                    entries[current_id].append(int(m.group(1)))
+                elif re.match(r"^  \w+:", line):
+                    break  # next top-level list in the asset
+    return order, entries
+
+
+def build_learnsets(order, entries):
+    """Pack Relumi level-up learnsets in personal-entry order."""
+    if order != list(range(PERSONAL_COUNT)):
+        raise ValueError("WazaOboeTable entries are not 0..1488 in order")
+    out = bytearray(struct.pack("<H", PERSONAL_COUNT))
+    for i in order:
+        raw = entries[i]
+        if len(raw) % 2:
+            raise ValueError(f"WazaOboe entry {i} has an odd value count")
+        pairs = [(raw[p], raw[p + 1]) for p in range(0, len(raw), 2)]
+        if any(not (0 <= lv <= 255) for lv, _ in pairs):
+            raise ValueError(f"WazaOboe entry {i} has invalid level values")
+        if any(not (0 <= mv < MOVE_COUNT) for _, mv in pairs):
+            raise ValueError(f"WazaOboe entry {i} has an unknown move")
+        # Some ReLumi entries are not ordered by level; stable-sort so Learnset lookups can stop early.
+        pairs.sort(key=lambda pair: pair[0])
+        levels = [lv for lv, _ in pairs]
+        moves = [mv for _, mv in pairs]
+        out += struct.pack("<H", len(moves))
+        out += b"".join(struct.pack("<H", mv) for mv in moves)
+        out += bytes(levels)
+    return bytes(out)
 
 
 def parse_labels(path):
@@ -211,6 +272,9 @@ def main():
     if max(pp) > 255:
         raise ValueError("basePP exceeds a byte")
     write_bytes("byte/moves/relumi_move_pp", pp)
+
+    learn_order, learn_entries = parse_wazaoboe(os.path.join(pml, "WazaOboeTable.asset"))
+    write_bytes("byte/learnsets/relumi_lvlmove", build_learnsets(learn_order, learn_entries))
 
     items = parse_yaml_ints(os.path.join(pml, "ItemTable.asset"), "Item", "no")
     if len(items) != ITEM_COUNT or [e["no"] for e in items] != list(range(ITEM_COUNT)):

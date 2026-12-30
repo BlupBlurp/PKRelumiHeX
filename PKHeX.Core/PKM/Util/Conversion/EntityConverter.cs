@@ -74,6 +74,18 @@ public static class EntityConverter
             return pk;
         }
 
+        // PB8 and PB8R share the same 344-byte layout; switch format directly without HOME rules.
+        if (pk is PB8R pb8r && destType == typeof(PB8))
+        {
+            result = Success;
+            return new PB8(pb8r.Data.ToArray());
+        }
+        if (pk is PB8 pb8 && destType == typeof(PB8R))
+        {
+            result = Success;
+            return new PB8R(pb8.Data.ToArray());
+        }
+
         if (pk is PKH pkh)
         {
             if (TryConvertFromHOME(pkh, destType, out var x))
@@ -156,6 +168,8 @@ public static class EntityConverter
         PK4 pk4 => pk4.ConvertToPK5(),
         PK5 pk5 => pk5.ConvertToPK6(),
         PK6 pk6 => pk6.ConvertToPK7(),
+        PB8 pk8 when destType == typeof(PB8R) => new PB8R(pk8.Data.ToArray()),
+        PB8R pk8r when destType == typeof(PB8) => new PB8(pk8r.Data.ToArray()),
 
         // Side-Formats back to Mainline
         SK2 sk2 => sk2.ConvertToPK2(),
@@ -188,9 +202,14 @@ public static class EntityConverter
     private static bool TryConvertFromHOME(PKH pkh, Type destType, [NotNullWhen(true)] out PKM? result)
     {
         result = null;
-        var type = PKH.GetType(destType);
-        if (type is not HomeGameDataFormat.None)
-            result = pkh.ConvertToPKM(type);
+        if (destType == typeof(PB8R))
+            result = pkh.ConvertToPB8R();
+        else
+        {
+            var type = PKH.GetType(destType);
+            if (type is not HomeGameDataFormat.None)
+                result = pkh.ConvertToPKM(type);
+        }
         return result != null;
     }
 
@@ -215,6 +234,14 @@ public static class EntityConverter
         }
 
         var pkh = HOME.GetEntity(pk);
+        if (destType == typeof(PB8R))
+        {
+            // Relumi uses its own personal table and learnsets for HOME imports.
+            var relumi = pkh.ConvertToPB8R();
+            if (relumi is null)
+                result = IncompatibleSpecies;
+            return relumi;
+        }
         var converted = pkh.ConvertToPKM(dest);
         if (converted is null)
             result = IncompatibleSpecies;
@@ -246,7 +273,7 @@ public static class EntityConverter
     /// <returns>Indication if Not Transferable</returns>
     private static EntityConverterResult CheckTransferInbound(PKM pk, Type destType)
     {
-        if (destType == typeof(PB8))
+        if (destType == typeof(PB8) || destType == typeof(PB8R))
         {
             return pk.Species switch
             {

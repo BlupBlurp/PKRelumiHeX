@@ -403,6 +403,7 @@ public sealed class PKH : PKM, IHandlerLanguage, IFormArgument, IHomeTrack, IBat
     public PB7? ConvertToPB7() => DataPB7 is { } x ? x.ConvertToPKM(this) : (DataPB7 ??= GameDataPB7.TryCreate(this))?.ConvertToPKM(this);
     public PK8? ConvertToPK8() => DataPK8 is { } x ? x.ConvertToPKM(this) : (DataPK8 ??= GameDataPK8.TryCreate(this))?.ConvertToPKM(this);
     public PB8? ConvertToPB8() => DataPB8 is { } x ? x.ConvertToPKM(this) : (DataPB8 ??= GameDataPB8.TryCreate(this))?.ConvertToPKM(this);
+    public PB8R? ConvertToPB8R() => DataPB8 is { } x ? x.ConvertToPKMRelumi(this) : (DataPB8 ??= GameDataPB8.TryCreateRelumi(this))?.ConvertToPKMRelumi(this);
     public PA8? ConvertToPA8() => DataPA8 is { } x ? x.ConvertToPKM(this) : (DataPA8 ??= GameDataPA8.TryCreate(this))?.ConvertToPKM(this);
     public PK9? ConvertToPK9() => DataPK9 is { } x ? x.ConvertToPKM(this) : (DataPK9 ??= GameDataPK9.TryCreate(this))?.ConvertToPKM(this);
     public PA9? ConvertToPA9() => DataPA9 is { } x ? x.ConvertToPKM(this) : (DataPA9 ??= GameDataPA9.TryCreate(this))?.ConvertToPKM(this);
@@ -420,7 +421,7 @@ public sealed class PKH : PKM, IHandlerLanguage, IFormArgument, IHomeTrack, IBat
     {
         if (type == typeof(PB7)) return HomeGameDataFormat.PB7;
         if (type == typeof(PK8)) return HomeGameDataFormat.PK8;
-        if (type == typeof(PB8)) return HomeGameDataFormat.PB8;
+        if (type == typeof(PB8) || type == typeof(PB8R)) return HomeGameDataFormat.PB8;
         if (type == typeof(PA8)) return HomeGameDataFormat.PA8;
         if (type == typeof(PK9)) return HomeGameDataFormat.PK9;
         if (type == typeof(PA9)) return HomeGameDataFormat.PA9;

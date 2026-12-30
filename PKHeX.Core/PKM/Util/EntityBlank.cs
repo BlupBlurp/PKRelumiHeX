@@ -33,6 +33,7 @@ public static class EntityBlank
         nameof(PK8) => new PK8(),
         nameof(PA8) => new PA8(),
         nameof(PB8) => new PB8(),
+        nameof(PB8R) => new PB8R(),
         nameof(PK9) => new PK9(),
         nameof(PA9) => new PA9(),
         nameof(PKH) => new PKH(),

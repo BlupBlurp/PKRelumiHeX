@@ -131,6 +131,40 @@ public sealed class SAVRelumi : SaveFile
         return value.TryGetValue<int>(out var direct) ? direct : fallback;
     }
 
+    private static uint ReadUInt32(JsonNode? node, uint fallback)
+    {
+        if (node is not JsonValue value)
+            return fallback;
+        if (value.TryGetValue<JsonElement>(out var element))
+            return element.ValueKind == JsonValueKind.Number && element.TryGetUInt32(out var u) ? u : fallback;
+        return value.TryGetValue<uint>(out var direct) ? direct : fallback;
+    }
+
+    private static bool ReadBool(JsonNode? node, bool fallback)
+    {
+        if (node is not JsonValue value)
+            return fallback;
+        if (value.TryGetValue<JsonElement>(out var element))
+        {
+            return element.ValueKind switch
+            {
+                JsonValueKind.True => true,
+                JsonValueKind.False => false,
+                _ => fallback,
+            };
+        }
+        return value.TryGetValue<bool>(out var direct) ? direct : fallback;
+    }
+
+    private static string ReadString(JsonNode? node)
+    {
+        if (node is not JsonValue value)
+            return string.Empty;
+        if (value.TryGetValue<JsonElement>(out var element))
+            return element.ValueKind == JsonValueKind.String ? element.GetString() ?? string.Empty : string.Empty;
+        return value.TryGetValue<string>(out var direct) ? direct : string.Empty;
+    }
+
     private bool IsSlotChanged(int offset)
         => !Data.Slice(offset, SIZE_PARTY).SequenceEqual(initialSlots.AsSpan(offset, SIZE_PARTY));
 
@@ -303,6 +337,61 @@ public sealed class SAVRelumi : SaveFile
     }
 
     private JsonObject? MyStatus => SaveData["playerData"] is JsonObject player && player["mystatus"] is JsonObject status ? status : null;
+    private JsonObject? PlayerConfig => SaveData["playerData"] is JsonObject player && player["config"] is JsonObject config ? config : null;
+
+    // Minimal trainer fields used when adapting imported entities; the trainer editor comes later.
+    public override string OT
+    {
+        get => ReadString(MyStatus?["name"]);
+        set
+        {
+            if (MyStatus is { } status)
+                status["name"] = value;
+        }
+    }
+
+    public override uint ID32
+    {
+        get => ReadUInt32(MyStatus?["id"], 0);
+        set
+        {
+            if (MyStatus is { } status)
+                status["id"] = JsonValue.Create(value);
+        }
+    }
+
+    public override ushort TID16
+    {
+        get => (ushort)ID32;
+        set => ID32 = (ID32 & 0xFFFF_0000) | value;
+    }
+
+    public override ushort SID16
+    {
+        get => (ushort)(ID32 >> 16);
+        set => ID32 = (ID32 & 0x0000_FFFF) | ((uint)value << 16);
+    }
+
+    public override byte Gender
+    {
+        // mystatus.sex is false for female.
+        get => ReadBool(MyStatus?["sex"], false) ? (byte)0 : (byte)1;
+        set
+        {
+            if (MyStatus is { } status)
+                status["sex"] = value == 0;
+        }
+    }
+
+    public override int Language
+    {
+        get => ReadInt(PlayerConfig?["msg_lang_id"], 2);
+        set
+        {
+            if (PlayerConfig is { } config)
+                config["msg_lang_id"] = value;
+        }
+    }
 
     public override GameVersion Version
     {
