@@ -226,38 +226,50 @@ public sealed class SAVRelumi : SaveFile
 
     public override byte Generation => 8;
     public override EntityContext Context => EntityContext.Gen8b;
-    public override IPersonalTable Personal => PersonalTable.BDSP;
+    public override IPersonalTable Personal => PersonalTable.Relumi;
 
     public override int SIZE_STORED => PokeCrypto.SIZE_8STORED;
     public override int SIZE_PARTY => PokeCrypto.SIZE_8PARTY;
     public override int SIZE_BOXSLOT => PokeCrypto.SIZE_8PARTY;
-    public override PB8 BlankPKM => new();
-    public override Type PKMType => typeof(PB8);
+    public override PB8R BlankPKM => new();
+    public override Type PKMType => typeof(PB8R);
 
     public override int BoxCount => BoxCountRelumi;
     public override int MaxEV => EffortValues.Max252;
     public override int MaxStringLengthTrainer => 12;
     public override int MaxStringLengthNickname => 12;
-    public override ushort MaxMoveID => Legal.MaxMoveID_8b;
-    public override ushort MaxSpeciesID => Legal.MaxSpeciesID_8b;
-    public override int MaxItemID => Legal.MaxItemID_8b;
-    public override int MaxBallID => Legal.MaxBallID_8b;
+    public override ushort MaxMoveID => RelumiStrings.MaxMoveID;
+    public override ushort MaxSpeciesID => PersonalTableRelumi.MaxSpecies;
+    public override int MaxItemID => RelumiStrings.MaxItemID;
+    public override int MaxBallID => RelumiStrings.MaxBallID;
     public override GameVersion MaxGameID => Legal.MaxGameID_HOME;
-    public override int MaxAbilityID => Legal.MaxAbilityID_8b;
-    public override ReadOnlySpan<ushort> HeldItems => Legal.HeldItems_BS;
+    public override int MaxAbilityID => RelumiStrings.MaxAbilityID;
+    public override ReadOnlySpan<ushort> HeldItems => RelumiStrings.HeldItems;
 
-    protected override PB8 GetPKM(Memory<byte> data) => new(data);
+    protected override PB8R GetPKM(Memory<byte> data) => new(data);
     protected override void DecryptPKM(Span<byte> data) => PokeCrypto.Decrypt8(data);
 
-    public override PB8 GetDecryptedPKM(Memory<byte> data)
+    public override PB8R GetDecryptedPKM(Memory<byte> data)
     {
         DecryptPKM(data.Span);
         return GetPKM(data);
     }
 
     // Box slots use party format (344 bytes) in Relumi JSON.
-    protected override PB8 GetBoxSlot(int offset) => GetDecryptedPKM(Data.Slice(offset, SIZE_PARTY).ToArray());
+    protected override PB8R GetBoxSlot(int offset) => GetDecryptedPKM(Data.Slice(offset, SIZE_PARTY).ToArray());
     protected override void WriteSlotBox(PKM pk, Span<byte> data, bool raw = false) => WriteSlotParty(pk, data, raw);
+
+    // Adapt imported entities to the Relumi trainer data and refresh their checksum.
+    protected override void SetPKM(PKM pk, bool isParty = false)
+    {
+        var pb8 = (PB8)pk;
+        pb8.UpdateHandler(this);
+        pb8.RefreshChecksum();
+    }
+
+    // Pokédex and record blocks are not wired yet; keep slot writes from touching those JSON blocks.
+    protected override void SetDex(PKM pk) { }
+    protected override void SetRecord(PKM pk) { }
 
     public override int GetPartyOffset(int slot) => SIZE_PARTY * slot;
     public override int GetBoxOffset(int box) => PartyAreaSize + (SIZE_PARTY * BoxSlotCountRelumi * box);

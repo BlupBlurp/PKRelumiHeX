@@ -114,6 +114,14 @@ public sealed class LegalityAnalysis
         SlotOrigin = source;
 
         Info = new LegalInfo(pk, Parse);
+
+        // Relumi entities are treated as legal without checks until Relumi legality data exists.
+        if (pk is PB8R)
+        {
+            Valid = true;
+            Parsed = false;
+            return;
+        }
 #if SUPPRESS
         try
 #endif

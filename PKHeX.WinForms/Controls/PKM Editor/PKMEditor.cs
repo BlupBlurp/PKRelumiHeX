@@ -488,7 +488,10 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
         }
 
         var str = GameInfo.Strings;
-        var forms = FormConverter.GetFormList(species, str.types, str.forms, gendersymbols, Entity.Context);
+        // Relumi form names come from the Relumi tables, not vanilla FormConverter.
+        var forms = Entity is PB8R
+            ? RelumiStrings.GetFormNames(species)
+            : FormConverter.GetFormList(species, str.types, str.forms, gendersymbols, Entity.Context);
         if (forms.Length <= 1) // no choices
             CB_Form.Enabled = CB_Form.Visible = Label_Form.Visible = false;
         else
@@ -507,7 +510,7 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
 
         bool tmp = FieldsLoaded;
         FieldsLoaded = false;
-        var items = GameInfo.FilteredSources.GetAbilityList(Entity.PersonalInfo);
+        var items = GameInfo.FilteredSources.GetAbilityList(Entity.PersonalInfo, Entity is PB8R);
         if (Entity is { Context: EntityContext.Gen5, Species: (ushort)Species.Basculin, Form: 1 })
             items = [.. items, FilteredGameDataSource.GetAbilityItem(GameInfo.Strings.abilitylist, (int)Ability.Reckless, '*')];
         CB_Ability.DataSource = items;

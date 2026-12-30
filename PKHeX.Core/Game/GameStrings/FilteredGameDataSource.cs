@@ -13,13 +13,18 @@ public sealed class FilteredGameDataSource
     {
         Source = source;
         Species = GetFilteredSpecies(sav, source.SpeciesDataSource, HaX);
-        Moves = GetFilteredMoves(sav, sav.Context, source, HaX);
+        Moves = sav is SAVRelumi
+            ? GetFilteredMovesRelumi(sav, source, HaX)
+            : GetFilteredMoves(sav, sav.Context, source, HaX);
         Relearn = sav is SAV7SM sm
             ? GetFilteredMoves(sm.Context, source, HaX, Legal.MaxMoveID_7_USUM) // allow for US/UM relearn move limits on S/M
             : Moves.ToList();
         if (sav.Generation > 1)
         {
-            var items = Source.GetItemDataSource(sav.Version, sav.Context, sav.HeldItems, HaX);
+            // Relumi uses its own English item names and held-item list.
+            List<ComboItem> items = sav is SAVRelumi
+                ? (HaX ? Util.GetCBList(RelumiStrings.ItemNames) : Util.GetCBList(RelumiStrings.ItemNames, sav.HeldItems))
+                : Source.GetItemDataSource(sav.Version, sav.Context, sav.HeldItems, HaX);
             items.RemoveAll(i => i.Value > sav.MaxItemID);
             Items = items;
         }
@@ -32,8 +37,8 @@ public sealed class FilteredGameDataSource
         Games = Source.VersionDataSource.Where(g => gamelist.Contains((GameVersion)g.Value) || g.Value == 0).ToList();
 
         Languages = Source.LanguageDataSource(sav.Generation, sav.Context);
-        Balls = Source.BallDataSource.Where(b => b.Value <= sav.MaxBallID).ToList();
-        Abilities = Source.AbilityDataSource.Where(a => a.Value <= sav.MaxAbilityID).ToList();
+        Balls = sav is SAVRelumi ? GetRelumiBalls() : Source.BallDataSource.Where(b => b.Value <= sav.MaxBallID).ToList();
+        Abilities = sav is SAVRelumi ? GetRelumiAbilities() : Source.AbilityDataSource.Where(a => a.Value <= sav.MaxAbilityID).ToList();
 
         G4GroundTiles = Source.GroundTileDataSource;
         ConsoleRegions = Source.Regions;
@@ -72,6 +77,47 @@ public sealed class FilteredGameDataSource
     private static List<ComboItem> GetFilteredMoves<TSave>(TSave limit, EntityContext context, GameDataSource source, bool HaX = false) where TSave : IGameValueLimit
     {
         return GetFilteredMoves(context, source, HaX, limit.MaxMoveID);
+    }
+
+    // Relumi treats all 921 moves as valid, so skip the BDSP dummied-move filter.
+    private static List<ComboItem> GetFilteredMovesRelumi(IGameValueLimit limit, GameDataSource source, bool HaX = false)
+    {
+        var legal = HaX ? source.HaXMoveDataSource : source.LegalMoveDataSource;
+        return legal.Where(m => m.Value <= limit.MaxMoveID).ToList();
+    }
+
+    // Relumi has its own ball IDs 1..38, so use the Relumi names instead of the PLA ball names.
+    private static List<ComboItem> GetRelumiBalls()
+    {
+        // Keep the common balls at the top, matching the vanilla ball list order.
+        var result = new List<ComboItem>(RelumiStrings.MaxBallID);
+        result.Add(new ComboItem(RelumiStrings.GetBallName(4), 4)); // Poké
+        result.Add(new ComboItem(RelumiStrings.GetBallName(3), 3)); // Great
+        result.Add(new ComboItem(RelumiStrings.GetBallName(2), 2)); // Ultra
+        var rest = new List<ComboItem>(RelumiStrings.MaxBallID - 3);
+        for (int ball = 1; ball <= RelumiStrings.MaxBallID; ball++)
+        {
+            if (ball is 2 or 3 or 4)
+                continue;
+            rest.Add(new ComboItem(RelumiStrings.GetBallName(ball), ball));
+        }
+        rest.Sort(static (a, b) => string.CompareOrdinal(a.Text, b.Text));
+        result.AddRange(rest);
+        return result;
+    }
+
+    // Use Relumi ability names (a few differ from upstream) and stop at the Relumi max ID.
+    private List<ComboItem> GetRelumiAbilities()
+    {
+        var result = new List<ComboItem>();
+        foreach (var ability in Source.AbilityDataSource)
+        {
+            if (ability.Value > RelumiStrings.MaxAbilityID)
+                continue;
+            var name = RelumiStrings.GetAbilityName(ability.Value, ability.Text);
+            result.Add(new ComboItem(name, ability.Value));
+        }
+        return result;
     }
 
     // return a new list every time
@@ -123,20 +169,21 @@ public sealed class FilteredGameDataSource
     private const char HiddenAbilitySuffix = 'H';
     private const char AbilityIndexSuffix = '1';
 
-    public IReadOnlyList<ComboItem> GetAbilityList(IPersonalAbility pi)
+    public IReadOnlyList<ComboItem> GetAbilityList(IPersonalAbility pi, bool relumi = false)
     {
         var list = new ComboItem[pi.AbilityCount];
-        LoadAbilityList(pi, list, Source.Strings.abilitylist);
+        LoadAbilityList(pi, list, Source.Strings.abilitylist, relumi);
         return list;
     }
 
-    private static void LoadAbilityList(IPersonalAbility pi, Span<ComboItem> list, ReadOnlySpan<string> names)
+    private static void LoadAbilityList(IPersonalAbility pi, Span<ComboItem> list, ReadOnlySpan<string> names, bool relumi = false)
     {
         for (int i = 0; i < list.Length; i++)
         {
             var value = pi.GetAbilityAtIndex(i);
             char suffix = i == 2 ? HiddenAbilitySuffix : (char)(AbilityIndexSuffix + i);
-            var item = GetAbilityItem(names, value, suffix);
+            var name = relumi ? RelumiStrings.GetAbilityName(value, names[value]) : names[value];
+            var item = GetAbilityItem(name, suffix, value);
             list[i] = item;
         }
     }
