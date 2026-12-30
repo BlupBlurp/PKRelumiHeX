@@ -70,7 +70,7 @@ public partial class Main : Form
     public static string CryPath => Settings.LocalResources.GetCryPath();
     private static string TemplatePath => Settings.LocalResources.GetTemplatePath();
     private static string TrainerPath => Settings.LocalResources.GetTrainerPath();
-    private const string ThreadPath = "https://projectpokemon.org/pkhex/";
+    private const string ThreadPath = "https://github.com/BlupBlurp/PKRelumiHeX/releases";
 
     public static PKHeXSettings Settings => Program.Settings;
 
@@ -843,7 +843,7 @@ public partial class Main : Form
 
     private static string GetProgramTitle(SaveFile sav)
     {
-        var type = sav.GetType().Name;
+        var type = sav is SAVRelumi ? "Re:Illuminated Platinum" : sav.GetType().Name;
         if (sav is ISaveFileRevision rev)
             type += rev.SaveRevisionString;
 
@@ -853,6 +853,8 @@ public partial class Main : Form
             return title + $"[{version}]";
         if (!sav.State.Exportable) // Blank save file
             return title + $"{sav.Metadata.FileName} [{sav.OT} ({version})]";
+        if (sav is SAVRelumi)
+            return title + sav.Metadata.FileName;
         return title + Path.GetFileNameWithoutExtension(PathUtil.CleanFileName(sav.Metadata.BAKName)); // more descriptive
     }
 
