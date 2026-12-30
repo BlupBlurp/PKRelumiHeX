@@ -1,0 +1,311 @@
+using System;
+using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+
+namespace PKHeX.Core;
+
+/// <summary>
+/// Generation 8 <see cref="SaveFile"/> object for Relumi JSON saves (BDSP-based hack with custom <c>lumi</c> data).
+/// </summary>
+public sealed class SAVRelumi : SaveFile
+{
+    private const int PartySlotCount = 6;
+    private const int BoxSlotCountRelumi = 30;
+    private const int BoxCountRelumi = 80;
+    private const int PartyAreaSize = PartySlotCount * PokeCrypto.SIZE_8PARTY;
+    private const int SlotBufferSize = PartyAreaSize + (BoxCountRelumi * BoxSlotCountRelumi * PokeCrypto.SIZE_8PARTY);
+
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        WriteIndented = false,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
+
+    /// <summary>Full JSON document root, kept as the source of truth for all save data.</summary>
+    public JsonObject Root { get; private set; }
+
+    /// <summary>Relumi custom data node (<c>lumi</c>).</summary>
+    public JsonObject Lumi => (JsonObject)Root["lumi"]!;
+
+    /// <summary>Main BDSP save data node (<c>playerWork._saveData</c>).</summary>
+    public JsonObject SaveData => (JsonObject)Root["playerWork"]!["_saveData"]!;
+
+    // Snapshot of the loaded slot bytes, so only edited slots are written back to JSON on export.
+    private readonly byte[] initialSlots;
+
+    public override string Extension => ".json";
+    protected internal override string ShortSummary => "Relumi";
+
+    public SAVRelumi(JsonObject root) : base(new byte[SlotBufferSize])
+    {
+        Root = root;
+        initialSlots = new byte[SlotBufferSize];
+        Initialize();
+        LoadSlots();
+        Data.CopyTo(initialSlots);
+    }
+
+    private SAVRelumi(JsonObject root, byte[] slots, byte[] initial) : base(slots)
+    {
+        Root = root;
+        initialSlots = initial;
+        Initialize();
+    }
+
+    private void Initialize()
+    {
+        Party = 0;
+        Box = 0;
+    }
+
+    // Copy party and box JSON buffers into the synthetic slot buffer; missing entries stay zeroed.
+    private void LoadSlots()
+    {
+        var save = SaveData;
+        if (save["playerParty"] is JsonObject party && party["members"] is JsonArray members)
+        {
+            for (int i = 0; i < PartySlotCount && i < members.Count; i++)
+            {
+                if (members[i] is JsonObject member)
+                    ReadBuffer(member["buffer"], Data.Slice(GetPartyOffset(i), SIZE_PARTY));
+            }
+        }
+
+        if (save["boxTray"] is JsonArray trays)
+        {
+            for (int box = 0; box < BoxCountRelumi && box < trays.Count; box++)
+            {
+                if (trays[box] is not JsonObject tray || tray["pokemonParam"] is not JsonArray slots)
+                    continue;
+                for (int slot = 0; slot < BoxSlotCountRelumi && slot < slots.Count; slot++)
+                {
+                    if (slots[slot] is JsonObject entry)
+                        ReadBuffer(entry["buffer"], Data.Slice(GetBoxSlotOffset(box, slot), SIZE_BOXSLOT));
+                }
+            }
+        }
+    }
+
+    private static void ReadBuffer(JsonNode? node, Span<byte> dest)
+    {
+        if (node is not JsonArray array)
+            return;
+
+        int count = Math.Min(array.Count, dest.Length);
+        for (int i = 0; i < count; i++)
+        {
+            if (array[i] is not JsonValue value)
+                continue;
+            if (value.TryGetValue<JsonElement>(out var element))
+            {
+                if (element.ValueKind == JsonValueKind.Number && element.TryGetByte(out var b))
+                    dest[i] = b;
+            }
+            else if (value.TryGetValue<byte>(out var b))
+            {
+                dest[i] = b;
+            }
+            else if (value.TryGetValue<int>(out var integer) && (uint)integer <= byte.MaxValue)
+            {
+                dest[i] = (byte)integer;
+            }
+        }
+    }
+
+    private static JsonArray CreateBuffer(ReadOnlySpan<byte> data)
+    {
+        var array = new JsonArray();
+        foreach (var b in data)
+            array.Add(JsonValue.Create(b));
+        return array;
+    }
+
+    private static int ReadInt(JsonNode? node, int fallback)
+    {
+        if (node is not JsonValue value)
+            return fallback;
+        if (value.TryGetValue<JsonElement>(out var element))
+            return element.ValueKind == JsonValueKind.Number && element.TryGetInt32(out var i) ? i : fallback;
+        return value.TryGetValue<int>(out var direct) ? direct : fallback;
+    }
+
+    private bool IsSlotChanged(int offset)
+        => !Data.Slice(offset, SIZE_PARTY).SequenceEqual(initialSlots.AsSpan(offset, SIZE_PARTY));
+
+    // Write back only slots whose bytes differ from the loaded snapshot, keeping untouched JSON entries intact.
+    private void FlushSlots()
+    {
+        var save = SaveData;
+        for (int i = 0; i < PartySlotCount; i++)
+        {
+            int offset = GetPartyOffset(i);
+            if (!IsSlotChanged(offset))
+                continue;
+            if (save["playerParty"] is not JsonObject party)
+            {
+                party = new JsonObject();
+                save["playerParty"] = party;
+            }
+            if (party["members"] is not JsonArray members)
+            {
+                members = new JsonArray();
+                party["members"] = members;
+            }
+            while (members.Count <= i)
+                members.Add(new JsonObject());
+            if (members[i] is not JsonObject member)
+            {
+                member = new JsonObject();
+                members[i] = member;
+            }
+            member["buffer"] = CreateBuffer(Data.Slice(offset, SIZE_PARTY));
+        }
+
+        for (int box = 0; box < BoxCountRelumi; box++)
+        {
+            for (int slot = 0; slot < BoxSlotCountRelumi; slot++)
+            {
+                int offset = GetBoxSlotOffset(box, slot);
+                if (!IsSlotChanged(offset))
+                    continue;
+                if (save["boxTray"] is not JsonArray trays)
+                {
+                    trays = new JsonArray();
+                    save["boxTray"] = trays;
+                }
+                while (trays.Count <= box)
+                    trays.Add(new JsonObject { ["pokemonParam"] = new JsonArray() });
+                if (trays[box] is not JsonObject tray)
+                {
+                    tray = new JsonObject();
+                    trays[box] = tray;
+                }
+                if (tray["pokemonParam"] is not JsonArray slots)
+                {
+                    slots = new JsonArray();
+                    tray["pokemonParam"] = slots;
+                }
+                while (slots.Count <= slot)
+                    slots.Add(new JsonObject());
+                if (slots[slot] is not JsonObject entry)
+                {
+                    entry = new JsonObject();
+                    slots[slot] = entry;
+                }
+                entry["buffer"] = CreateBuffer(Data.Slice(offset, SIZE_PARTY));
+            }
+        }
+    }
+
+    protected override Memory<byte> GetFinalData()
+    {
+        FlushSlots();
+        var json = Root.ToJsonString(JsonOptions);
+        return Encoding.UTF8.GetBytes(json);
+    }
+
+    public override void CopyChangesFrom(SaveFile sav)
+    {
+        if (sav is not SAVRelumi other)
+            return;
+        // Absorb both the JSON tree and the raw slot buffer from the edited clone.
+        Root = (JsonObject)other.Root.DeepClone();
+        other.Data.CopyTo(Data);
+        other.initialSlots.CopyTo(initialSlots, 0);
+        State.Edited = true;
+    }
+
+    protected override SAVRelumi CloneInternal()
+        => new((JsonObject)Root.DeepClone(), Data.ToArray(), [.. initialSlots]);
+
+    public override bool ChecksumsValid => true;
+    public override string ChecksumInfo => string.Empty;
+    protected override void SetChecksums() { }
+
+    public override byte Generation => 8;
+    public override EntityContext Context => EntityContext.Gen8b;
+    public override IPersonalTable Personal => PersonalTable.BDSP;
+
+    public override int SIZE_STORED => PokeCrypto.SIZE_8STORED;
+    public override int SIZE_PARTY => PokeCrypto.SIZE_8PARTY;
+    public override int SIZE_BOXSLOT => PokeCrypto.SIZE_8PARTY;
+    public override PB8 BlankPKM => new();
+    public override Type PKMType => typeof(PB8);
+
+    public override int BoxCount => BoxCountRelumi;
+    public override int MaxEV => EffortValues.Max252;
+    public override int MaxStringLengthTrainer => 12;
+    public override int MaxStringLengthNickname => 12;
+    public override ushort MaxMoveID => Legal.MaxMoveID_8b;
+    public override ushort MaxSpeciesID => Legal.MaxSpeciesID_8b;
+    public override int MaxItemID => Legal.MaxItemID_8b;
+    public override int MaxBallID => Legal.MaxBallID_8b;
+    public override GameVersion MaxGameID => Legal.MaxGameID_HOME;
+    public override int MaxAbilityID => Legal.MaxAbilityID_8b;
+    public override ReadOnlySpan<ushort> HeldItems => Legal.HeldItems_BS;
+
+    protected override PB8 GetPKM(Memory<byte> data) => new(data);
+    protected override void DecryptPKM(Span<byte> data) => PokeCrypto.Decrypt8(data);
+
+    public override PB8 GetDecryptedPKM(Memory<byte> data)
+    {
+        DecryptPKM(data.Span);
+        return GetPKM(data);
+    }
+
+    // Box slots use party format (344 bytes) in Relumi JSON.
+    protected override PB8 GetBoxSlot(int offset) => GetDecryptedPKM(Data.Slice(offset, SIZE_PARTY).ToArray());
+    protected override void WriteSlotBox(PKM pk, Span<byte> data, bool raw = false) => WriteSlotParty(pk, data, raw);
+
+    public override int GetPartyOffset(int slot) => SIZE_PARTY * slot;
+    public override int GetBoxOffset(int box) => PartyAreaSize + (SIZE_PARTY * BoxSlotCountRelumi * box);
+    protected override Span<byte> PartyBuffer => Data;
+    protected override Span<byte> BoxBuffer => Data;
+
+    public override int PartyCount
+    {
+        get => SaveData["playerParty"] is JsonObject party ? ReadInt(party["memberCount"], 0) : 0;
+        protected set
+        {
+            if (SaveData["playerParty"] is not JsonObject party)
+            {
+                if (value == 0)
+                    return;
+                party = new JsonObject { ["members"] = new JsonArray(), ["markingIndex"] = 0 };
+                SaveData["playerParty"] = party;
+            }
+            party["memberCount"] = value;
+        }
+    }
+
+    public override int CurrentBox
+    {
+        get => SaveData["boxData"] is JsonObject boxData ? ReadInt(boxData["currentTray"], 0) : 0;
+        set
+        {
+            if (SaveData["boxData"] is JsonObject boxData)
+                boxData["currentTray"] = value;
+        }
+    }
+
+    private JsonObject? MyStatus => SaveData["playerData"] is JsonObject player && player["mystatus"] is JsonObject status ? status : null;
+
+    public override GameVersion Version
+    {
+        get => ReadInt(MyStatus?["rom_code"], 0) == 1 ? GameVersion.SP : GameVersion.BD;
+        set
+        {
+            if (MyStatus is { } status)
+                status["rom_code"] = value == GameVersion.SP ? 1 : 0;
+        }
+    }
+
+    public override bool IsVersionValid() => Version is GameVersion.BD or GameVersion.SP;
+
+    public override string GetString(ReadOnlySpan<byte> data) => StringConverter8.GetString(data);
+    public override int LoadString(ReadOnlySpan<byte> data, Span<char> text) => StringConverter8.LoadString(data, text);
+    public override int SetString(Span<byte> destBuffer, ReadOnlySpan<char> value, int maxLength, StringConverterOption option)
+        => StringConverter8.SetString(destBuffer, value, maxLength, option);
+}

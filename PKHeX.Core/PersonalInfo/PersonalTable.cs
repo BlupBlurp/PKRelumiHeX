@@ -31,6 +31,11 @@ public static class PersonalTable
     public static readonly PersonalTable8BDSP BDSP = new(GetTable("bdsp"));
 
     /// <summary>
+    /// Personal Table used in Relumi saves (BDSP-based hack with Gen 9 species).
+    /// </summary>
+    public static readonly PersonalTableRelumi Relumi = new(GetTable("relumi"));
+
+    /// <summary>
     /// Personal Table used in <see cref="EntityContext.Gen8"/>.
     /// </summary>
     public static readonly PersonalTable8SWSH SWSH = new(GetTable("swsh"));

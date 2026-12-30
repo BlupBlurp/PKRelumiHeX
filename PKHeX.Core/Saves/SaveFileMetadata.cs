@@ -157,6 +157,7 @@ public sealed record SaveFileMetadata(SaveFile SAV)
         "srm", // RetroArch save files
         "fla", // flash
         "SaveRAM", // BizHawk
+        "json", // Relumi
     ];
 
     private static string TrimNames(string fileName, ReadOnlySpan<string> extensions)

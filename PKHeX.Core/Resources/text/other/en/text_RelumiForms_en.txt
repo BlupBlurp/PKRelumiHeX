@@ -1,0 +1,1489 @@
+
+Bulbasaur
+Ivysaur
+Venusaur
+Charmander
+Charmeleon
+Charizard
+Squirtle
+Wartortle
+Blastoise
+Caterpie
+Metapod
+Butterfree
+Weedle
+Kakuna
+Beedrill
+Pidgey
+Pidgeotto
+Pidgeot
+Rattata
+Raticate
+Spearow
+Fearow
+Ekans
+Arbok
+Pikachu
+Raichu
+Sandshrew
+Sandslash
+Nidoran♀
+Nidorina
+Nidoqueen
+Nidoran♂
+Nidorino
+Nidoking
+Clefairy
+Clefable
+Vulpix
+Ninetales
+Jigglypuff
+Wigglytuff
+Zubat
+Golbat
+Oddish
+Gloom
+Vileplume
+Paras
+Parasect
+Venonat
+Venomoth
+Diglett
+Dugtrio
+Meowth
+Persian
+Psyduck
+Golduck
+Mankey
+Primeape
+Growlithe
+Arcanine
+Poliwag
+Poliwhirl
+Poliwrath
+Abra
+Kadabra
+Alakazam
+Machop
+Machoke
+Machamp
+Bellsprout
+Weepinbell
+Victreebel
+Tentacool
+Tentacruel
+Geodude
+Graveler
+Golem
+Ponyta
+Rapidash
+Slowpoke
+Slowbro
+Magnemite
+Magneton
+Farfetch’d
+Doduo
+Dodrio
+Seel
+Dewgong
+Grimer
+Muk
+Shellder
+Cloyster
+Gastly
+Haunter
+Gengar
+Onix
+Drowzee
+Hypno
+Krabby
+Kingler
+Voltorb
+Electrode
+Exeggcute
+Exeggutor
+Cubone
+Marowak
+Hitmonlee
+Hitmonchan
+Lickitung
+Koffing
+Weezing
+Rhyhorn
+Rhydon
+Chansey
+Tangela
+Kangaskhan
+Horsea
+Seadra
+Goldeen
+Seaking
+Staryu
+Starmie
+Mr. Mime
+Scyther
+Jynx
+Electabuzz
+Magmar
+Pinsir
+Tauros
+Magikarp
+Gyarados
+Lapras
+Ditto
+Eevee
+Vaporeon
+Jolteon
+Flareon
+Porygon
+Omanyte
+Omastar
+Kabuto
+Kabutops
+Aerodactyl
+Snorlax
+Articuno
+Zapdos
+Moltres
+Dratini
+Dragonair
+Dragonite
+Mewtwo
+Mew
+Chikorita
+Bayleef
+Meganium
+Cyndaquil
+Quilava
+Typhlosion
+Totodile
+Croconaw
+Feraligatr
+Sentret
+Furret
+Hoothoot
+Noctowl
+Ledyba
+Ledian
+Spinarak
+Ariados
+Crobat
+Chinchou
+Lanturn
+Pichu
+Cleffa
+Igglybuff
+Togepi
+Togetic
+Natu
+Xatu
+Mareep
+Flaaffy
+Ampharos
+Bellossom
+Marill
+Azumarill
+Sudowoodo
+Politoed
+Hoppip
+Skiploom
+Jumpluff
+Aipom
+Sunkern
+Sunflora
+Yanma
+Wooper
+Quagsire
+Espeon
+Umbreon
+Murkrow
+Slowking
+Misdreavus
+A Form Unown
+Wobbuffet
+Girafarig
+Pineco
+Forretress
+Dunsparce
+Gligar
+Steelix
+Snubbull
+Granbull
+Qwilfish
+Scizor
+Shuckle
+Heracross
+Sneasel
+Teddiursa
+Ursaring
+Slugma
+Magcargo
+Swinub
+Piloswine
+Corsola
+Remoraid
+Octillery
+Delibird
+Mantine
+Skarmory
+Houndour
+Houndoom
+Kingdra
+Phanpy
+Donphan
+Porygon2
+Stantler
+Smeargle
+Tyrogue
+Hitmontop
+Smoochum
+Elekid
+Magby
+Miltank
+Blissey
+Raikou
+Entei
+Suicune
+Larvitar
+Pupitar
+Tyranitar
+Lugia
+Ho-Oh
+Celebi
+Treecko
+Grovyle
+Sceptile
+Torchic
+Combusken
+Blaziken
+Mudkip
+Marshtomp
+Swampert
+Poochyena
+Mightyena
+Zigzagoon
+Linoone
+Wurmple
+Silcoon
+Beautifly
+Cascoon
+Dustox
+Lotad
+Lombre
+Ludicolo
+Seedot
+Nuzleaf
+Shiftry
+Taillow
+Swellow
+Wingull
+Pelipper
+Ralts
+Kirlia
+Gardevoir
+Surskit
+Masquerain
+Shroomish
+Breloom
+Slakoth
+Vigoroth
+Slaking
+Nincada
+Ninjask
+Shedinja
+Whismur
+Loudred
+Exploud
+Makuhita
+Hariyama
+Azurill
+Nosepass
+Skitty
+Delcatty
+Sableye
+Mawile
+Aron
+Lairon
+Aggron
+Meditite
+Medicham
+Electrike
+Manectric
+Plusle
+Minun
+Volbeat
+Illumise
+Roselia
+Gulpin
+Swalot
+Carvanha
+Sharpedo
+Wailmer
+Wailord
+Numel
+Camerupt
+Torkoal
+Spoink
+Grumpig
+Spinda
+Trapinch
+Vibrava
+Flygon
+Cacnea
+Cacturne
+Swablu
+Altaria
+Zangoose
+Seviper
+Lunatone
+Solrock
+Barboach
+Whiscash
+Corphish
+Crawdaunt
+Baltoy
+Claydol
+Lileep
+Cradily
+Anorith
+Armaldo
+Feebas
+Milotic
+Normal Form Castform
+Kecleon
+Shuppet
+Banette
+Duskull
+Dusclops
+Tropius
+Chimecho
+Absol
+Wynaut
+Snorunt
+Glalie
+Spheal
+Sealeo
+Walrein
+Clamperl
+Huntail
+Gorebyss
+Relicanth
+Luvdisc
+Bagon
+Shelgon
+Salamence
+Beldum
+Metang
+Metagross
+Regirock
+Regice
+Registeel
+Latias
+Latios
+Kyogre
+Groudon
+Rayquaza
+Jirachi
+Normal Forme Deoxys
+Turtwig
+Grotle
+Torterra
+Chimchar
+Monferno
+Infernape
+Piplup
+Prinplup
+Empoleon
+Starly
+Staravia
+Staraptor
+Bidoof
+Bibarel
+Kricketot
+Kricketune
+Shinx
+Luxio
+Luxray
+Budew
+Roserade
+Cranidos
+Rampardos
+Shieldon
+Bastiodon
+Plant Cloak Burmy
+Plant Cloak Wormadam
+Mothim
+Combee
+Vespiquen
+Pachirisu
+Buizel
+Floatzel
+Cherubi
+Overcast Form Cherrim
+West Sea Shellos
+West Sea Gastrodon
+Ambipom
+Drifloon
+Drifblim
+Buneary
+Lopunny
+Mismagius
+Honchkrow
+Glameow
+Purugly
+Chingling
+Stunky
+Skuntank
+Bronzor
+Bronzong
+Bonsly
+Mime Jr.
+Happiny
+Chatot
+Spiritomb
+Gible
+Gabite
+Garchomp
+Munchlax
+Riolu
+Lucario
+Hippopotas
+Hippowdon
+Skorupi
+Drapion
+Croagunk
+Toxicroak
+Carnivine
+Finneon
+Lumineon
+Mantyke
+Snover
+Abomasnow
+Weavile
+Magnezone
+Lickilicky
+Rhyperior
+Tangrowth
+Electivire
+Magmortar
+Togekiss
+Yanmega
+Leafeon
+Glaceon
+Gliscor
+Mamoswine
+Porygon-Z
+Gallade
+Probopass
+Dusknoir
+Froslass
+Rotom
+Uxie
+Mesprit
+Azelf
+Dialga
+Palkia
+Heatran
+Regigigas
+Altered Forme Giratina
+Cresselia
+Phione
+Manaphy
+Darkrai
+Land Forme Shaymin
+Blank Plate Arceus
+Victini
+Snivy
+Servine
+Serperior
+Tepig
+Pignite
+Emboar
+Oshawott
+Dewott
+Samurott
+Patrat
+Watchog
+Lillipup
+Herdier
+Stoutland
+Purrloin
+Liepard
+Pansage
+Simisage
+Pansear
+Simisear
+Panpour
+Simipour
+Munna
+Musharna
+Pidove
+Tranquill
+Unfezant
+Blitzle
+Zebstrika
+Roggenrola
+Boldore
+Gigalith
+Woobat
+Swoobat
+Drilbur
+Excadrill
+Audino
+Timburr
+Gurdurr
+Conkeldurr
+Tympole
+Palpitoad
+Seismitoad
+Throh
+Sawk
+Sewaddle
+Swadloon
+Leavanny
+Venipede
+Whirlipede
+Scolipede
+Cottonee
+Whimsicott
+Petilil
+Lilligant
+Red-Striped Basculin
+Sandile
+Krokorok
+Krookodile
+Darumaka
+Standard Mode Darmanitan
+Maractus
+Dwebble
+Crustle
+Scraggy
+Scrafty
+Sigilyph
+Yamask
+Cofagrigus
+Tirtouga
+Carracosta
+Archen
+Archeops
+Trubbish
+Garbodor
+Zorua
+Zoroark
+Minccino
+Cinccino
+Gothita
+Gothorita
+Gothitelle
+Solosis
+Duosion
+Reuniclus
+Ducklett
+Swanna
+Vanillite
+Vanillish
+Vanilluxe
+Spring Form Deerling
+Spring Form Sawsbuck
+Emolga
+Karrablast
+Escavalier
+Foongus
+Amoonguss
+Frillish
+Jellicent
+Alomomola
+Joltik
+Galvantula
+Ferroseed
+Ferrothorn
+Klink
+Klang
+Klinklang
+Tynamo
+Eelektrik
+Eelektross
+Elgyem
+Beheeyem
+Litwick
+Lampent
+Chandelure
+Axew
+Fraxure
+Haxorus
+Cubchoo
+Beartic
+Cryogonal
+Shelmet
+Accelgor
+Stunfisk
+Mienfoo
+Mienshao
+Druddigon
+Golett
+Golurk
+Pawniard
+Bisharp
+Bouffalant
+Rufflet
+Braviary
+Vullaby
+Mandibuzz
+Heatmor
+Durant
+Deino
+Zweilous
+Hydreigon
+Larvesta
+Volcarona
+Cobalion
+Terrakion
+Virizion
+Incarnate Forme Tornadus
+Incarnate Forme Thundurus
+Reshiram
+Zekrom
+Incarnate Forme Landorus
+Kyurem
+Ordinary Form Keldeo
+Aria Forme Meloetta
+Genesect
+Chespin
+Quilladin
+Chesnaught
+Fennekin
+Braixen
+Delphox
+Froakie
+Frogadier
+Greninja
+Bunnelby
+Diggersby
+Fletchling
+Fletchinder
+Talonflame
+Scatterbug
+Spewpa
+Icy Snow Pattern Vivillon
+Litleo
+Pyroar
+Red Flower Flabébé
+Red Flower Floette
+Red Flower Florges
+Skiddo
+Gogoat
+Pancham
+Pangoro
+Natural Form Furfrou
+Espurr
+Male Meowstic
+Honedge
+Doublade
+Shield Forme Aegislash
+Spritzee
+Aromatisse
+Swirlix
+Slurpuff
+Inkay
+Malamar
+Binacle
+Barbaracle
+Skrelp
+Dragalge
+Clauncher
+Clawitzer
+Helioptile
+Heliolisk
+Tyrunt
+Tyrantrum
+Amaura
+Aurorus
+Sylveon
+Hawlucha
+Dedenne
+Carbink
+Goomy
+Sliggoo
+Goodra
+Klefki
+Phantump
+Trevenant
+Small Variety Pumpkaboo
+Small Variety Gourgeist
+Bergmite
+Avalugg
+Noibat
+Noivern
+Neutral Mode Xerneas
+Yveltal
+10% Forme Zygarde
+Diancie
+Confined Hoopa
+Volcanion
+Rowlet
+Dartrix
+Decidueye
+Litten
+Torracat
+Incineroar
+Popplio
+Brionne
+Primarina
+Pikipek
+Trumbeak
+Toucannon
+Yungoos
+Gumshoos
+Grubbin
+Charjabug
+Vikavolt
+Crabrawler
+Crabominable
+Baile Style Oricorio
+Cutiefly
+Ribombee
+Rockruff
+Midday Form Lycanroc
+Solo Form Wishiwashi
+Mareanie
+Toxapex
+Mudbray
+Mudsdale
+Dewpider
+Araquanid
+Fomantis
+Lurantis
+Morelull
+Shiinotic
+Salandit
+Salazzle
+Stufful
+Bewear
+Bounsweet
+Steenee
+Tsareena
+Comfey
+Oranguru
+Passimian
+Wimpod
+Golisopod
+Sandygast
+Palossand
+Pyukumuku
+Type:Null
+Type:Normal Silvally
+Red Core Meteor Form Minior
+Komala
+Turtonator
+Togedemaru
+Disguised Form Mimikyu
+Bruxish
+Drampa
+Dhelmise
+Jangmo-o
+Hakamo-o
+Kommo-o
+Tapu Koko
+Tapu Lele
+Tapu Bulu
+Tapu Fini
+Cosmog
+Cosmoem
+Solgaleo
+Lunala
+Nihilego
+Buzzwole
+Pheromosa
+Xurkitree
+Celesteela
+Kartana
+Guzzlord
+Necrozma
+Magearna
+Marshadow
+Poipole
+Naganadel
+Stakataka
+Blacephalon
+Zeraora
+Meltan
+Melmetal
+Grookey
+Thwackey
+Rillaboom
+Scorbunny
+Raboot
+Cinderace
+Sobble
+Drizzile
+Inteleon
+Skwovet
+Greedent
+Rookidee
+Corvisquire
+Corviknight
+Blipbug
+Dottler
+Orbeetle
+Nickit
+Thievul
+Gossifleur
+Eldegoss
+Wooloo
+Dubwool
+Chewtle
+Drednaw
+Yamper
+Boltund
+Rolycoly
+Carkol
+Coalossal
+Applin
+Flapple
+Appletun
+Silicobra
+Sandaconda
+Cramorant
+Arrokuda
+Barraskewda
+Toxel
+Amped Form Toxtricity
+Sizzlipede
+Centiskorch
+Clobbopus
+Grapploct
+Phony Form Sinistea
+Phony Form Polteageist
+Hatenna
+Hattrem
+Hatterene
+Impidimp
+Morgrem
+Grimmsnarl
+Obstagoon
+Perrserker
+Cursola
+Sirfetch’d
+Mr. Rime
+Runerigus
+Milcery
+Vanilla Cream Alcremie
+Falinks
+Pincurchin
+Snom
+Frosmoth
+Stonjourner
+Ice Face Eiscue
+Male Indeedee
+Full Belly Mode Morpeko
+Cufant
+Copperajah
+Dracozolt
+Arctozolt
+Dracovish
+Arctovish
+Duraludon
+Dreepy
+Drakloak
+Dragapult
+Hero of Many Battles Zacian
+Hero of Many Battles Zamazenta
+Eternatus
+Kubfu
+Single Strike Style Urshifu
+Zarude
+Regieleki
+Regidrago
+Glastrier
+Spectrier
+Calyrex
+Wyrdeer
+Kleavor
+Ursaluna
+Male Basculegion
+Sneasler
+Overqwil
+Incarnate Forme Enamorus
+Sprigatito
+Floragato
+Meowscarada
+Fuecoco
+Crocalor
+Skeledirge
+Quaxly
+Quaxwell
+Quaquaval
+Lechonk
+Male Oinkologne
+Tarountula
+Spidops
+Nymble
+Lokix
+Pawmi
+Pawmo
+Pawmot
+Tandemaus
+Family of Four Maushold
+Fidough
+Dachsbun
+Smoliv
+Dolliv
+Arboliva
+Green Plumage Squawkabilly
+Nacli
+Naclstack
+Garganacl
+Charcadet
+Armarouge
+Ceruledge
+Tadbulb
+Bellibolt
+Wattrel
+Kilowattrel
+Maschiff
+Mabosstiff
+Shroodle
+Grafaiai
+Bramblin
+Brambleghast
+Toedscool
+Toedscruel
+Klawf
+Capsakid
+Scovillain
+Rellor
+Rabsca
+Flittle
+Espathra
+Tinkatink
+Tinkatuff
+Tinkaton
+Wiglett
+Wugtrio
+Bombirdier
+Finizen
+Zero Form Palafin
+Varoom
+Revavroom
+Cyclizar
+Orthworm
+Glimmet
+Glimmora
+Greavard
+Houndstone
+Flamigo
+Cetoddle
+Cetitan
+Veluza
+Dondozo
+Curly Form Tatsugiri
+Annihilape
+Clodsire
+Farigiraf
+Two-Segment Form Dudunsparce
+Kingambit
+Great Tusk
+Scream Tail
+Brute Bonnet
+Flutter Mane
+Slither Wing
+Sandy Shocks
+Iron Treads
+Iron Bundle
+Iron Hands
+Iron Jugulis
+Iron Moth
+Iron Thorns
+Frigibax
+Arctibax
+Baxcalibur
+Chest Form Gimmighoul
+Gholdengo
+Wo-Chien
+Chien-Pao
+Ting-Lu
+Chi-Yu
+Roaring Moon
+Iron Valiant
+Apex Build Koraidon
+Ultimate Mode Miraidon
+Walking Wake
+Iron Leaves
+Dipplin
+Counterfeit Form Poltchageist
+Unremarkable Form Sinistcha
+Okidogi
+Munkidori
+Fezandipiti
+Teal Mask Ogerpon
+Archaludon
+Hydrapple
+Gouging Fire
+Raging Bolt
+Iron Boulder
+Iron Crown
+Normal Form Terapagos
+Pecharunt
+Mega Venusaur
+Gigantamax Venusaur
+Clone Venusaur
+Mega X Charizard
+Mega Y Charizard
+Gigantamax Charizard
+Clone Charizard
+Mega Blastoise
+Gigantamax Blastoise
+Clone Blastoise
+Gigantamax Butterfree
+Mega Beedrill
+Mega Pidgeot
+Alolan Rattata
+Alolan Raticate
+Cosplay Pikachu
+Rock Star Cosplay Pikachu
+Belle Cosplay Pikachu
+Pop Star Cosplay Pikachu
+Ph.D. Cosplay Pikachu
+Libre Cosplay Pikachu
+Cap Partner Pikachu
+Partner Pikachu
+Gigantamax Pikachu
+Clone Pikachu
+Alolan Raichu
+Mega X Raichu
+Mega Y Raichu
+Alolan Sandshrew
+Alolan Sandslash
+Mega Clefable
+Alolan Vulpix
+Alolan Ninetales
+Alolan Diglett
+Alolan Dugtrio
+Alolan Meowth
+Galarian Meowth
+Gigantamax Meowth
+Alolan Persian
+Hisuian Growlithe
+Hisuian Arcanine
+Mega Alakazam
+Gigantamax Machamp
+Mega Victreebel
+Alolan Geodude
+Alolan Graveler
+Alolan Golem
+Galarian Ponyta
+Galarian Rapidash
+Galarian Slowpoke
+Mega Slowbro
+Galarian Slowbro
+Galarian Farfetch’d
+Alolan Grimer
+Alolan Muk
+Mega Gengar
+Gigantamax Gengar
+Stitched Gengar
+Crystal Onix
+Gigantamax Kingler
+Hisuian Voltorb
+Hisuian Electrode
+Alolan Exeggutor
+Alolan Marowak
+GHOST
+Galarian Weezing
+Mega Kangaskhan
+Mega Starmie
+Galarian Mr. Mime
+Mega Pinsir
+Combat Breed Paldean Tauros
+Blaze Breed Paldean Tauros
+Aqua Breed Paldean Tauros
+Mega Gyarados
+Gigantamax Lapras
+Partner Eevee
+Gigantamax Eevee
+Bandana Partner Eevee
+MISSINGNO.
+Mega Aerodactyl
+??????????
+Gigantamax Snorlax
+Galarian Articuno
+Galarian Zapdos
+Galarian Moltres
+Mega Dragonite
+Mega X Mewtwo
+Mega Y Mewtwo
+γ Armor Mewtwo
+χ Armor Mewtwo
+Shadow Mewtwo
+Shadow Mega Mewtwo
+Mega Meganium
+Hisuian Typhlosion
+Mega Feraligatr
+Spiky Eared Pichu
+Mega Ampharos
+Paldean Wooper
+Galarian Slowking
+B Form Unown
+C Form Unown
+D Form Unown
+E Form Unown
+F Form Unown
+G Form Unown
+H Form Unown
+I Form Unown
+J Form Unown
+K Form Unown
+L Form Unown
+M Form Unown
+N Form Unown
+O Form Unown
+P Form Unown
+Q Form Unown
+R Form Unown
+S Form Unown
+T Form Unown
+U Form Unown
+V Form Unown
+W Form Unown
+X Form Unown
+Y Form Unown
+Z Form Unown
+! Form Unown
+? Form Unown
+Mega Steelix
+Hisuian Qwilfish
+Mega Scizor
+Mega Heracross
+Hisuian Sneasel
+Galarian Corsola
+Mega Skarmory
+Mega Houndoom
+Mega Tyranitar
+Shadow Lugia
+Mega Sceptile
+Mega Blaziken
+Mega Swampert
+Galarian Zigzagoon
+Galarian Linoone
+Mega Gardevoir
+Mega Sableye
+Mega Mawile
+Mega Aggron
+Mega Medicham
+Mega Manectric
+Mega Sharpedo
+Mega Camerupt
+Mega Altaria
+Sunny Form Castform
+Rainy Form Castform
+Snowy Form Castform
+Mega Banette
+Mega Chimecho
+Mega Absol
+Mega Z Absol
+Mega Glalie
+Mega Salamence
+Mega Metagross
+Mega Latias
+Mega Latios
+Primal Reversion Kyogre
+Primal Reversion Groudon
+Meta Groudon
+Mega Rayquaza
+Illusory Rayquaza
+Attack Forme Deoxys
+Defense Forme Deoxys
+Speed Forme Deoxys
+Mega Staraptor
+Sandy Cloak Burmy
+Trash Cloak Burmy
+Sandy Cloak Wormadam
+Trash Cloak Wormadam
+Sunshine Form Cherrim
+East Sea Shellos
+East Sea Gastrodon
+Mega Lopunny
+Mega Garchomp
+Mega Z Garchomp
+Mega Lucario
+Mega Z Lucario
+Mega Abomasnow
+Mega Gallade
+Mega Froslass
+Heat Rotom
+Wash Rotom
+Frost Rotom
+Fan Rotom
+Mow Rotom
+Origin Forme Dialga
+Primal Dialga
+Origin Forme Palkia
+Primal Palkia
+Mega Heatran
+Origin Forme Giratina
+Shadow Altered Forme Giratina
+Shadow Origin Forme Giratina
+Mega Darkrai
+Sky Forme Shaymin
+Polluted Land Forme Shaymin
+Polluted Sky Forme Shaymin
+Fist Plate Arceus
+Sky Plate Arceus
+Toxic Plate Arceus
+Earth Plate Arceus
+Stone Plate Arceus
+Insect Plate Arceus
+Spooky Plate Arceus
+Iron Plate Arceus
+Flame Plate Arceus
+Splash Plate Arceus
+Meadow Plate Arceus
+Zap Plate Arceus
+Mind Plate Arceus
+Icicle Plate Arceus
+Draco Plate Arceus
+Dread Plate Arceus
+Pixie Plate Arceus
+Mega Emboar
+Hisuian Samurott
+Mega Excadrill
+Mega Audino
+Mega Scolipede
+Hisuian Lilligant
+Blue-Striped Basculin
+White-Striped Basculin
+Galarian Darumaka
+Zen Mode Darmanitan
+Galarian Standard Mode Darmanitan
+Galarian Zen Mode Darmanitan
+Mega Scrafty
+Galarian Yamask
+Gigantamax Garbodor
+Hisuian Zorua
+Hisuian Zoroark
+Summer Form Deerling
+Autumn Form Deerling
+Winter Form Deerling
+Summer Form Sawsbuck
+Autumn Form Sawsbuck
+Winter Form Sawsbuck
+Mega Eelektross
+Mega Chandelure
+Galarian Stunfisk
+Mega Golurk
+Hisuian Braviary
+Therian Forme Tornadus
+Therian Forme Thundurus
+Therian Forme Landorus
+White Kyurem
+Black Kyurem
+Resolute Form Keldeo
+Pirouette Forme Meloetta
+Douse Drive Genesect
+Shock Drive Genesect
+Burn Drive Genesect
+Chill Drive Genesect
+Mega Chesnaught
+Mega Delphox
+Battle Bond Greninja
+Partner Greninja
+Mega Greninja
+Polar Pattern Vivillon
+Tundra Pattern Vivillon
+Continental Pattern Vivillon
+Garden Pattern Vivillon
+Elegant Pattern Vivillon
+Meadow Pattern Vivillon
+Modern Pattern Vivillon
+Marine Pattern Vivillon
+Archipelago Pattern Vivillon
+High Plains Pattern Vivillon
+Sandstorm Pattern Vivillon
+River Pattern Vivillon
+Monsoon Pattern Vivillon
+Savanna Pattern Vivillon
+Sun Pattern Vivillon
+Ocean Pattern Vivillon
+Jungle Pattern Vivillon
+Fancy Pattern Vivillon
+Poké Ball Pattern Vivillon
+Mega Pyroar
+Yellow Flower Flabébé
+Orange Flower Flabébé
+Blue Flower Flabébé
+White Flower Flabébé
+Yellow Flower Floette
+Orange Flower Floette
+Blue Flower Floette
+White Flower Floette
+Eternal Flower Floette
+Mega Eternal Flower Floette
+Yellow Flower Florges
+Orange Flower Florges
+Blue Flower Florges
+White Flower Florges
+Heart Trim Furfrou
+Star Trim Furfrou
+Diamond Trim Furfrou
+Debutante Trim Furfrou
+Matron Trim Furfrou
+Dandy Trim Furfrou
+La Reine Trim Furfrou
+Kabuki Trim Furfrou
+Pharaoh Trim Furfrou
+Female Meowstic
+Male Mega Meowstic
+Female Mega Meowstic
+Blade Forme Aegislash
+Mega Malamar
+Mega Barbaracle
+Mega Dragalge
+Mega Hawlucha
+Hisuian Sliggoo
+Hisuian Goodra
+Medium Variety Pumpkaboo
+Large Variety Pumpkaboo
+Jumbo Variety Pumpkaboo
+Medium Variety Gourgeist
+Large Variety Gourgeist
+Jumbo Variety Gourgeist
+Hisuian Avalugg
+Active Mode Xerneas
+50% Forme Zygarde
+Complete Forme Zygarde
+Mega Zygarde
+Core Forme Zygarde
+Cell Forme Zygarde
+Mega Diancie
+Unbound Hoopa
+Hisuian Decidueye
+Mega Crabominable
+Pom-Pom Style Oricorio
+Pa’u Style Oricorio
+Sensu Style Oricorio
+Own Tempo Rockruff
+Midnight Form Lycanroc
+Dusk Form Lycanroc
+School Form Wishiwashi
+Mega Golisopod
+Type:Fighting Silvally
+Type:Flying Silvally
+Type:Poison Silvally
+Type:Ground Silvally
+Type:Rock Silvally
+Type:Bug Silvally
+Type:Ghost Silvally
+Type:Steel Silvally
+Type:Fire Silvally
+Type:Water Silvally
+Type:Grass Silvally
+Type:Electric Silvally
+Type:Psychic Silvally
+Type:Ice Silvally
+Type:Dragon Silvally
+Type:Dark Silvally
+Type:Fairy Silvally
+Orange Core Meteor Form Minior
+Yellow Core Meteor Form Minior
+Green Core Meteor Form Minior
+Blue Core Meteor Form Minior
+Indigo Core Meteor Form Minior
+Violet Core Meteor Form Minior
+Red Core Minior
+Orange Core Minior
+Yellow Core Minior
+Green Core Minior
+Blue Core Minior
+Indigo Core Minior
+Violet Core Minior
+Busted Form Mimikyu
+Mega Drampa
+Dusk Mane Necrozma
+Dawn Wings Necrozma
+Ultra Necrozma
+Original Color Magearna
+Mega Magearna
+Mega Original Color Magearna
+Mega Zeraora
+Gigantamax Melmetal
+Gigantamax Rillaboom
+Gigantamax Cinderace
+Gigantamax Inteleon
+Gigantamax Corviknight
+Gigantamax Orbeetle
+Gigantamax Drednaw
+Gigantamax Coalossal
+Gigantamax Flapple
+Gigantamax Appletun
+Gigantamax Sandaconda
+Gulping Form Cramorant
+Gorging Form Cramorant
+Low Key Form Toxtricity
+Gigantamax Amped Form Toxtricity
+Gigantamax Low Key Form Toxtricity
+Gigantamax Centiskorch
+Antique Form Sinistea
+Antique Form Polteageist
+Gigantamax Hatterene
+Gigantamax Grimmsnarl
+Ruby Cream Alcremie
+Matcha Cream Alcremie
+Mint Cream Alcremie
+Lemon Cream Alcremie
+Salted Cream Alcremie
+Ruby Swirl Alcremie
+Caramel Swirl Alcremie
+Rainbow Swirl Alcremie
+Gigantamax Alcremie
+Mega Falinks
+Noice Face Eiscue
+Female Indeedee
+Hangry Mode Morpeko
+Gigantamax Copperajah
+Gigantamax Duraludon
+Crowned Sword Zacian
+Crowned Shield Zamazenta
+Eternamax Eternatus
+Rapid Strike Style Urshifu
+Gigantamax Single Strike Style Urshifu
+Gigantamax Rapid Strike Style Urshifu
+Dada Zarude
+Ice Rider Calyrex
+Shadow Rider Calyrex
+Bloodmoon Beast Ursaluna
+Female Basculegion
+Therian Forme Enamorus
+Female Oinkologne
+Family of Three Maushold
+Blue Plumage Squawkabilly
+Yellow Plumage Squawkabilly
+White Plumage Squawkabilly
+Mega Scovillain
+Hero Form Palafin
+Segin Starmobile Revavroom
+Schedar Starmobile Revavroom
+Navi Starmobile Revavroom
+Ruchbah Starmobile Revavroom
+Caph Starmobile Revavroom
+Mega Glimmora
+Droopy Form Tatsugiri
+Stretchy Form Tatsugiri
+Mega Curly Form Tatsugiri
+Mega Droopy Form Tatsugiri
+Mega Stretchy Form Tatsugiri
+Three-Segment Form Dudunsparce
+Mega Baxcalibur
+Roaming Form Gimmighoul
+Limited Build Koraidon
+Low-Power Mode Miraidon
+Artisan Form Poltchageist
+Masterpiece Form Sinistcha
+Wellspring Mask Ogerpon
+Hearthflame Mask Ogerpon
+Cornerstone Mask Ogerpon
+Terastal Teal Mask Ogerpon
+Terastal Wellspring Mask Ogerpon
+Terastal Hearthflame Mask Ogerpon
+Terastal Cornerstone Mask Ogerpon
+Terastal Form Terapagos
+Stellar Form Terapagos
