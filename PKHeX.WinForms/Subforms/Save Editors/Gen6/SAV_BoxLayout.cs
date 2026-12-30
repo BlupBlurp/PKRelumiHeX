@@ -137,7 +137,7 @@ public partial class SAV_BoxLayout : Form
             case 7:
                 AddRange(CB_BG, Names[0..16]);
                 return true;
-            case 8 when SAV is SAV8BS:
+            case 8 when SAV is SAV8BS or SAVRelumi:
                 AddRange(CB_BG, Names[0..16]);
                 AddList(CB_BG, [Space, Backyard, Nostalgic, Torchic, Trio, Pikapika, Legend, TeamGalactic]);
                 AddListPt(CB_BG, [Distortion, Contest, Nostalgic, Croagunk, Trio, Pikapika, Legend, TeamGalactic]);

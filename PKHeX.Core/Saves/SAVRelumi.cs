@@ -9,13 +9,17 @@ namespace PKHeX.Core;
 /// <summary>
 /// Generation 8 <see cref="SaveFile"/> object for Relumi JSON saves (BDSP-based hack with custom <c>lumi</c> data).
 /// </summary>
-public sealed class SAVRelumi : SaveFile
+public sealed class SAVRelumi : SaveFile, ITrainerStatRecord, IBoxDetailName, IBoxDetailWallpaper, IDaycareStorage, IDaycareEggState, IDaycareRandomState<ulong>, IEventWorkArray<int>
 {
     private const int PartySlotCount = 6;
     private const int BoxSlotCountRelumi = 30;
     private const int BoxCountRelumi = 80;
+    private const int DaycareSlotCountRelumi = 2;
     private const int PartyAreaSize = PartySlotCount * PokeCrypto.SIZE_8PARTY;
-    private const int SlotBufferSize = PartyAreaSize + (BoxCountRelumi * BoxSlotCountRelumi * PokeCrypto.SIZE_8PARTY);
+    private const int BoxAreaSize = BoxCountRelumi * BoxSlotCountRelumi * PokeCrypto.SIZE_8PARTY;
+    private const int DaycareOffset = PartyAreaSize + BoxAreaSize;
+    private const int DaycareAreaSize = DaycareSlotCountRelumi * PokeCrypto.SIZE_8PARTY;
+    private const int SlotBufferSize = PartyAreaSize + BoxAreaSize + DaycareAreaSize;
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -44,6 +48,7 @@ public sealed class SAVRelumi : SaveFile
         Trainer = new TrainerRelumi(this);
         LumiData = new RelumiLumiData(this);
         Zukan = new ZukanRelumi(this);
+        InitializeBlocks();
         initialSlots = new byte[SlotBufferSize];
         Initialize();
         LoadSlots();
@@ -56,14 +61,25 @@ public sealed class SAVRelumi : SaveFile
         Trainer = new TrainerRelumi(this);
         LumiData = new RelumiLumiData(this);
         Zukan = new ZukanRelumi(this);
+        InitializeBlocks();
         initialSlots = initial;
         Initialize();
+    }
+
+    private void InitializeBlocks()
+    {
+        BoxLayout = new BoxLayoutRelumi(this);
+        Daycare = new DaycareRelumi(this);
+        EventWork = new EventWorkRelumi(this);
+        Records = new RecordRelumi(this);
+        BattleTrainer = new BattleTrainerRelumi(this);
     }
 
     private void Initialize()
     {
         Party = 0;
         Box = 0;
+        TeamSlots = BoxLayout.TeamSlots;
     }
 
     // Copy party and box JSON buffers into the synthetic slot buffer; missing entries stay zeroed.
@@ -90,6 +106,15 @@ public sealed class SAVRelumi : SaveFile
                     if (slots[slot] is JsonObject entry)
                         ReadBuffer(entry["buffer"], Data.Slice(GetBoxSlotOffset(box, slot), SIZE_BOXSLOT));
                 }
+            }
+        }
+
+        if (save["azukariyaData"] is JsonObject daycare && daycare["pokemonParam"] is JsonArray parents)
+        {
+            for (int i = 0; i < DaycareSlotCountRelumi && i < parents.Count; i++)
+            {
+                if (parents[i] is JsonObject parent)
+                    ReadBuffer(parent["buffer"], Data.Slice(DaycareOffset + (i * SIZE_PARTY), SIZE_PARTY));
             }
         }
     }
@@ -120,7 +145,7 @@ public sealed class SAVRelumi : SaveFile
         }
     }
 
-    private static JsonArray CreateBuffer(ReadOnlySpan<byte> data)
+    internal static JsonArray CreateBuffer(ReadOnlySpan<byte> data)
     {
         var array = new JsonArray();
         foreach (var b in data)
@@ -128,13 +153,34 @@ public sealed class SAVRelumi : SaveFile
         return array;
     }
 
+    internal static bool TryReadInt(JsonNode? node, out int value)
+    {
+        value = 0;
+        if (node is not JsonValue direct)
+            return false;
+        if (direct.TryGetValue<JsonElement>(out var element))
+            return element.ValueKind == JsonValueKind.Number && element.TryGetInt32(out value);
+        return direct.TryGetValue<int>(out value);
+    }
+
     internal static int ReadInt(JsonNode? node, int fallback)
+        => TryReadInt(node, out var i) ? i : fallback;
+
+    internal static ulong ReadUInt64(JsonNode? node, ulong fallback)
     {
         if (node is not JsonValue value)
             return fallback;
         if (value.TryGetValue<JsonElement>(out var element))
-            return element.ValueKind == JsonValueKind.Number && element.TryGetInt32(out var i) ? i : fallback;
-        return value.TryGetValue<int>(out var direct) ? direct : fallback;
+        {
+            if (element.ValueKind != JsonValueKind.Number)
+                return fallback;
+            if (element.TryGetUInt64(out var u))
+                return u;
+            return element.TryGetInt64(out var l) ? unchecked((ulong)l) : fallback;
+        }
+        if (value.TryGetValue<ulong>(out var direct))
+            return direct;
+        return value.TryGetValue<long>(out var signed) ? unchecked((ulong)signed) : fallback;
     }
 
     internal static uint ReadUInt32(JsonNode? node, uint fallback)
@@ -248,10 +294,19 @@ public sealed class SAVRelumi : SaveFile
                 entry["buffer"] = CreateBuffer(Data.Slice(offset, SIZE_PARTY));
             }
         }
+
+        for (int i = 0; i < DaycareSlotCountRelumi; i++)
+        {
+            int offset = DaycareOffset + (i * SIZE_PARTY);
+            if (!IsSlotChanged(offset))
+                continue;
+            Daycare.FlushSlot(i, Data.Slice(offset, SIZE_PARTY));
+        }
     }
 
     protected override Memory<byte> GetFinalData()
     {
+        BoxLayout.SaveBattleTeams();
         FlushSlots();
         var json = Root.ToJsonString(JsonOptions);
         return Encoding.UTF8.GetBytes(json);
@@ -261,10 +316,12 @@ public sealed class SAVRelumi : SaveFile
     {
         if (sav is not SAVRelumi other)
             return;
-        // Absorb both the JSON tree and the raw slot buffer from the edited clone.
+        // Absorb the edited clone's JSON tree, raw slot buffer and battle team pointers.
+        other.BoxLayout.SaveBattleTeams();
         Root = (JsonObject)other.Root.DeepClone();
         other.Data.CopyTo(Data);
         other.initialSlots.CopyTo(initialSlots, 0);
+        BoxLayout.Reload();
         State.Edited = true;
     }
 
@@ -326,8 +383,8 @@ public sealed class SAVRelumi : SaveFile
     public override bool GetSeen(ushort species) => Zukan.GetSeen(species);
     public override bool GetCaught(ushort species) => Zukan.GetCaught(species);
 
-    // Record block is not wired yet; keep slot writes from touching that JSON block.
-    protected override void SetRecord(PKM pk) { }
+    // Mirror vanilla BDSP: slot writes bump the egg or capture record counter.
+    protected override void SetRecord(PKM pk) => Records.AddRecord(pk.WasEgg ? 4 : 2);
 
     public override int GetPartyOffset(int slot) => SIZE_PARTY * slot;
     public override int GetBoxOffset(int box) => PartyAreaSize + (SIZE_PARTY * BoxSlotCountRelumi * box);
@@ -350,15 +407,61 @@ public sealed class SAVRelumi : SaveFile
         }
     }
 
-    public override int CurrentBox
+    public BoxLayoutRelumi BoxLayout { get; private set; } = null!;
+    public DaycareRelumi Daycare { get; private set; } = null!;
+    public EventWorkRelumi EventWork { get; private set; } = null!;
+    public RecordRelumi Records { get; private set; } = null!;
+    public BattleTrainerRelumi BattleTrainer { get; private set; } = null!;
+
+    public override int CurrentBox { get => BoxLayout.CurrentBox; set => BoxLayout.CurrentBox = value; }
+    public override int BoxesUnlocked { get => BoxLayout.BoxesUnlocked; set => BoxLayout.BoxesUnlocked = value; }
+    public override StorageSlotSource GetBoxSlotFlags(int index) => BoxLayout.GetSlotFlags(index);
+    public string GetBoxName(int box) => BoxLayout.GetBoxName(box);
+    public void SetBoxName(int box, ReadOnlySpan<char> value) => BoxLayout.SetBoxName(box, value);
+    public int GetBoxWallpaper(int box) => BoxLayout.GetBoxWallpaper(box);
+    public void SetBoxWallpaper(int box, int value) => BoxLayout.SetBoxWallpaper(box, value);
+
+    #region Daycare
+    public int DaycareSlotCount => DaycareRelumi.SlotCount;
+
+    // Daycare buffers use the same encrypted party layout as party/box slots.
+    public bool IsDaycareOccupied(int slot) => GetDecryptedPKM(GetDaycareSlot(slot).ToArray()).Species != 0;
+
+    public void SetDaycareOccupied(int slot, bool occupied)
     {
-        get => SaveData["boxData"] is JsonObject boxData ? ReadInt(boxData["currentTray"], 0) : 0;
-        set
-        {
-            if (SaveData["boxData"] is JsonObject boxData)
-                boxData["currentTray"] = value;
-        }
+        if (occupied)
+            return;
+        var span = GetDaycareSlot(slot).Span;
+        if (span.IndexOfAnyExcept((byte)0) < 0)
+            return;
+        span.Clear();
+        State.Edited = true;
     }
+
+    public Memory<byte> GetDaycareSlot(int index)
+    {
+        if ((uint)index >= DaycareSlotCountRelumi)
+            throw new ArgumentOutOfRangeException(nameof(index));
+        return Buffer.Slice(DaycareOffset + (index * SIZE_PARTY), SIZE_PARTY);
+    }
+
+    public bool IsEggAvailable { get => Daycare.IsEggAvailable; set => Daycare.IsEggAvailable = value; }
+    ulong IDaycareRandomState<ulong>.Seed { get => Daycare.Seed; set => Daycare.Seed = value; }
+    #endregion
+
+    #region Event Work
+    public int EventWorkCount => EventWorkRelumi.WorkCount;
+    public int GetWork(int index) => EventWork.GetWork(index);
+    public void SetWork(int index, int value = 0) => EventWork.SetWork(index, value);
+    #endregion
+
+    #region Records
+    public int RecordCount => Record8b.RecordCount;
+    public int GetRecord(int recordID) => Records.GetRecord(recordID);
+    public int GetRecordOffset(int recordID) => Record8b.GetRecordOffset(recordID);
+    public int GetRecordMax(int recordID) => Record8b.GetMax(recordID);
+    public void SetRecord(int recordID, int value) => Records.SetRecord(recordID, value);
+    #endregion
 
     public TrainerRelumi Trainer { get; }
     public RelumiLumiData LumiData { get; }

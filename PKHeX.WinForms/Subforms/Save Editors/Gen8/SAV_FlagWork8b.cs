@@ -10,34 +10,45 @@ namespace PKHeX.WinForms;
 
 public sealed partial class SAV_FlagWork8b : Form
 {
-    private readonly SAV8BS Origin;
-    private readonly SAV8BS SAV;
+    private readonly SaveFile Origin;
+    private readonly SaveFile SAV;
+    private readonly IFlagWork8b Work;
 
     private bool editing;
     private readonly Dictionary<int, NumericUpDown> WorkDict = [];
     private readonly Dictionary<int, CheckBox> FlagDict = [];
     private readonly Dictionary<int, CheckBox> SystemDict = [];
 
-    public SAV_FlagWork8b(SAV8BS sav)
+    public SAV_FlagWork8b(SaveFile sav)
     {
         InitializeComponent();
 
         WinFormsUtil.TranslateInterface(this, Main.CurrentLanguage);
 
-        SAV = (SAV8BS)sav.Clone();
+        SAV = sav.Clone();
         Origin = sav;
+        Work = GetFlagWork(SAV);
         TC_Features.SelectedTab = GB_Research;
 
-        AllowDrop = true;
-        DragEnter += Main_DragEnter;
-        DragDrop += Main_DragDrop;
+        // Diff researcher only understands vanilla BDSP binary saves.
+        bool supportsDiff = SAV is SAV8BS;
+        AllowDrop = supportsDiff;
+        if (supportsDiff)
+        {
+            DragEnter += Main_DragEnter;
+            DragDrop += Main_DragDrop;
+        }
+        else
+        {
+            TC_Features.TabPages.Remove(GB_Research);
+        }
 
         NUD_WorkIndex.Minimum = 0;
-        NUD_WorkIndex.Maximum = SAV.FlagWork.CountWork - 1;
+        NUD_WorkIndex.Maximum = Work.CountWork - 1;
 
         SuspendLayout();
         editing = true;
-        var obj = SAV.FlagWork;
+        var obj = Work;
         var game = GetGameFilePrefix(SAV.Version);
         var editor = new EventLabelCollectionSystem(game, obj.CountFlag - 1, obj.CountSystem - 1, obj.CountWork - 1);
         LoadFlags(editor);
@@ -97,13 +108,13 @@ public sealed partial class SAV_FlagWork8b : Form
                 {
                     CheckAlign = ContentAlignment.MiddleLeft,
                     Margin = Padding.Empty,
-                    Checked = SAV.FlagWork.GetFlag(index),
+                    Checked = Work.GetFlag(index),
                     AutoSize = true,
                 };
                 lbl.Click += (_, _) => chk.Checked ^= true;
                 chk.CheckedChanged += (_, _) =>
                 {
-                    SAV.FlagWork.SetFlag(index, chk.Checked);
+                    Work.SetFlag(index, chk.Checked);
                     if (NUD_Flag.Value == index)
                         CHK_CustomFlag.Checked = chk.Checked;
                 };
@@ -142,13 +153,13 @@ public sealed partial class SAV_FlagWork8b : Form
                 {
                     CheckAlign = ContentAlignment.MiddleLeft,
                     Margin = Padding.Empty,
-                    Checked = SAV.FlagWork.GetSystemFlag(index),
+                    Checked = Work.GetSystemFlag(index),
                     AutoSize = true,
                 };
                 lbl.Click += (_, _) => chk.Checked ^= true;
                 chk.CheckedChanged += (_, _) =>
                 {
-                    SAV.FlagWork.SetSystemFlag(index, chk.Checked);
+                    Work.SetSystemFlag(index, chk.Checked);
                     if (NUD_System.Value == index)
                         CHK_CustomSystem.Checked = chk.Checked;
                 };
@@ -219,7 +230,7 @@ public sealed partial class SAV_FlagWork8b : Form
                     if (WinFormsUtil.GetIndex(cb) != valueID)
                         cb.SelectedValue = valueID;
 
-                    SAV.FlagWork.SetWork(entry.Index, value);
+                    Work.SetWork(entry.Index, value);
                     if (NUD_WorkIndex.Value == entry.Index)
                         NUD_Work.Value = value;
                     updating = false;
@@ -232,7 +243,7 @@ public sealed partial class SAV_FlagWork8b : Form
                     mtb.Value = value == NamedEventConst.CustomMagicValue ? 0 : value;
                 };
 
-                mtb.Value = SAV.FlagWork.GetWork(entry.Index);
+                mtb.Value = Work.GetWork(entry.Index);
                 if (mtb.Value == 0)
                     ChangeConstValue(this, EventArgs.Empty);
 
@@ -379,9 +390,16 @@ public sealed partial class SAV_FlagWork8b : Form
         Close();
     }
 
-    private void ChangeCustomFlag(object sender, EventArgs e) => CHK_CustomFlag.Checked = SAV.FlagWork.GetFlag((int)NUD_Flag.Value);
-    private void ChangeCustomSystem(object sender, EventArgs e) => CHK_CustomSystem.Checked = SAV.FlagWork.GetSystemFlag((int)NUD_System.Value);
-    private void ChangeConstantIndex(object sender, EventArgs e) => NUD_Work.Value = SAV.FlagWork.GetWork((int)NUD_WorkIndex.Value);
+    private void ChangeCustomFlag(object sender, EventArgs e) => CHK_CustomFlag.Checked = Work.GetFlag((int)NUD_Flag.Value);
+    private void ChangeCustomSystem(object sender, EventArgs e) => CHK_CustomSystem.Checked = Work.GetSystemFlag((int)NUD_System.Value);
+    private void ChangeConstantIndex(object sender, EventArgs e) => NUD_Work.Value = Work.GetWork((int)NUD_WorkIndex.Value);
+
+    private static IFlagWork8b GetFlagWork(SaveFile sav) => sav switch
+    {
+        SAV8BS bs => bs.FlagWork,
+        SAVRelumi relumi => relumi.EventWork,
+        _ => throw new ArgumentException("Unsupported save type.", nameof(sav)),
+    };
 
     private void ChangeSAV()
     {
@@ -414,6 +432,8 @@ public sealed partial class SAV_FlagWork8b : Form
 
     private void DiffSaves()
     {
+        if (SAV is not SAV8BS)
+            return;
         var diff = new EventWorkDiff8b(TB_OldSAV.Text, TB_NewSAV.Text);
         if (diff.Message != EventWorkDiffCompatibility.Valid)
         {
@@ -453,7 +473,7 @@ public sealed partial class SAV_FlagWork8b : Form
     private void B_ApplyFlag_Click(object sender, EventArgs e)
     {
         var index = (int)NUD_Flag.Value;
-        SAV.FlagWork.SetFlag(index, CHK_CustomFlag.Checked);
+        Work.SetFlag(index, CHK_CustomFlag.Checked);
 
         editing = true;
         if (FlagDict.TryGetValue(index, out var chk))
@@ -464,7 +484,7 @@ public sealed partial class SAV_FlagWork8b : Form
     private void B_ApplySystemFlag_Click(object sender, EventArgs e)
     {
         var index = (int)NUD_System.Value;
-        SAV.FlagWork.SetSystemFlag(index, CHK_CustomSystem.Checked);
+        Work.SetSystemFlag(index, CHK_CustomSystem.Checked);
 
         editing = true;
         if (SystemDict.TryGetValue(index, out var chk))
@@ -475,7 +495,7 @@ public sealed partial class SAV_FlagWork8b : Form
     private void B_ApplyWork_Click(object sender, EventArgs e)
     {
         var index = (int)NUD_WorkIndex.Value;
-        SAV.FlagWork.SetWork(index, (int)NUD_Work.Value);
+        Work.SetWork(index, (int)NUD_Work.Value);
 
         editing = true;
         if (WorkDict.TryGetValue(index, out var nud))
