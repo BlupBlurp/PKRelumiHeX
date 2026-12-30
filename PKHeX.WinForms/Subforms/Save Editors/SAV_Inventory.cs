@@ -24,7 +24,10 @@ public sealed partial class SAV_Inventory : Form
         tabControl1.ImageList = IL_Pouch;
         WinFormsUtil.TranslateInterface(this, Main.CurrentLanguage);
         Origin = sav;
-        itemlist = [.. GameInfo.Strings.GetItemStrings(sav.Context, sav.Version)]; // copy
+        // Relumi only provides English item names; use its list instead of the vanilla BDSP names.
+        itemlist = sav is SAVRelumi
+            ? [.. RelumiStrings.ItemNames]
+            : [.. GameInfo.Strings.GetItemStrings(sav.Context, sav.Version)]; // copy
 
         for (int i = 0; i < itemlist.Length; i++)
         {
@@ -33,6 +36,7 @@ public sealed partial class SAV_Inventory : Form
         }
 
         Bag = sav.Inventory;
+        IsRelumi = sav is SAVRelumi;
         ItemColumnReadOnly = sav is SAV9ZA or SAV9SV;
         var item0 = Bag.Pouches[0].Items[0];
         HasFreeSpace = item0 is IItemFreeSpace;
@@ -64,6 +68,7 @@ public sealed partial class SAV_Inventory : Form
     }
 
     private readonly PlayerBag Bag;
+    private readonly bool IsRelumi;
     private readonly bool ItemColumnReadOnly;
     private readonly bool HasFreeSpace;
     private readonly bool HasFreeSpaceIndex;
@@ -353,6 +358,9 @@ public sealed partial class SAV_Inventory : Form
             var cells = dgv.Rows[i].Cells;
             var str = cells[ColumnItem].Value!.ToString();
             var itemID = itemlist.IndexOf(str);
+            // Relumi has duplicate English item names; keep the original ID when the name was not changed.
+            if (IsRelumi && i < pouch.Items.Length && (uint)pouch.Items[i].Index < (uint)itemlist.Length && itemlist[pouch.Items[i].Index] == str)
+                itemID = pouch.Items[i].Index;
 
             if (itemID <= 0 && !HasNew) // Compression of Empty Slots
                 continue;

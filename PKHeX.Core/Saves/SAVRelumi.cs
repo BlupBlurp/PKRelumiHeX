@@ -122,7 +122,7 @@ public sealed class SAVRelumi : SaveFile
         return array;
     }
 
-    private static int ReadInt(JsonNode? node, int fallback)
+    internal static int ReadInt(JsonNode? node, int fallback)
     {
         if (node is not JsonValue value)
             return fallback;
@@ -140,7 +140,7 @@ public sealed class SAVRelumi : SaveFile
         return value.TryGetValue<uint>(out var direct) ? direct : fallback;
     }
 
-    private static bool ReadBool(JsonNode? node, bool fallback)
+    internal static bool ReadBool(JsonNode? node, bool fallback)
     {
         if (node is not JsonValue value)
             return fallback;
@@ -282,6 +282,8 @@ public sealed class SAVRelumi : SaveFile
 
     protected override PB8R GetPKM(Memory<byte> data) => new(data);
     protected override void DecryptPKM(Span<byte> data) => PokeCrypto.Decrypt8(data);
+
+    public override PlayerBagRelumi Inventory => new(this);
 
     public override PB8R GetDecryptedPKM(Memory<byte> data)
     {
