@@ -17,22 +17,36 @@ public static class SpriteUtil
     public static readonly SpriteBuilder5668c SB8c = new();
     /// <summary>Circle sprite builder instance (used in Brilliant Diamond, Shining Pearl, Scarlet, and Violet)</summary>
     public static readonly SpriteBuilder5668a SB8a = new();
+    /// <summary>Relumi sprite builder instance (used for Relumi saves)</summary>
+    public static readonly SpriteBuilder5668r SB8r = new();
 
     /// <summary>Current sprite builder reference used to build sprites.</summary>
     public static SpriteBuilder Spriter { get; private set; } = SB8s;
+
+    /// <summary>Indicates whether the loaded Relumi save uses the Relumi sprite set.</summary>
+    public static bool IsRelumiSave { get; private set; }
 
     /// <summary>
     /// Changes the builder mode to the requested mode.
     /// </summary>
     /// <param name="mode">Requested sprite builder mode</param>
     /// <remarks>If an out-of-bounds value is provided, will not change.</remarks>
-    public static void ChangeMode(SpriteBuilderMode mode) => Spriter = mode switch
+    public static void ChangeMode(SpriteBuilderMode mode)
     {
-        SpriteBuilderMode.SpritesArtwork5668 => SB8a,
-        SpriteBuilderMode.CircleMugshot5668 => SB8c,
-        SpriteBuilderMode.SpritesClassic5668 => SB8s,
-        _ => Spriter,
-    };
+        // Relumi saves always use the Relumi sprite set, regardless of the vanilla sprite preference.
+        if (IsRelumiSave)
+        {
+            Spriter = SB8r;
+            return;
+        }
+        Spriter = mode switch
+        {
+            SpriteBuilderMode.SpritesArtwork5668 => SB8a,
+            SpriteBuilderMode.CircleMugshot5668 => SB8c,
+            SpriteBuilderMode.SpritesClassic5668 => SB8s,
+            _ => Spriter,
+        };
+    }
 
     private const int MaxSlotCount = 30; // slots in a box
     private static int SpriteWidth => Spriter.Width;
@@ -48,18 +62,30 @@ public static class SpriteUtil
     /// <param name="sav">Save File to be generating sprites for.</param>
     public static void Initialize(SaveFile sav)
     {
+        IsRelumiSave = sav is SAVRelumi;
         ChangeMode(SpriteBuilderUtil.GetSuggestedMode(sav));
         Spriter.Initialize(sav);
     }
 
     public static Bitmap GetBallSprite(byte ball)
     {
-        string resource = SpriteName.GetResourceStringBall(ball);
+        // Relumi saves show their own sprites for every ball, including the vanilla ball IDs.
+        string resource = IsRelumiSave && ball is >= 1 and <= 38
+            ? SpriteName.GetResourceStringBallRelumi(ball)
+            : SpriteName.GetResourceStringBall(ball);
         return (Bitmap?)Resources.ResourceManager.GetObject(resource) ?? Resources._ball4; // Poké Ball (default)
     }
 
-    public static Bitmap? GetItemSprite(int item) => Resources.ResourceManager.GetObject($"bitem_{item}") as Bitmap;
-    public static Bitmap? GetItemSpriteA(int item) => Resources.ResourceManager.GetObject($"aitem_{item}") as Bitmap;
+    public static Bitmap? GetItemSprite(int item) => GetItemSprite("bitem_", item);
+    public static Bitmap? GetItemSpriteA(int item) => GetItemSprite("aitem_", item);
+
+    private static Bitmap? GetItemSprite(string prefix, int item)
+    {
+        // Relumi saves show their own item icon everywhere, including static item preview lookups.
+        if (IsRelumiSave && Resources.ResourceManager.GetObject($"ritem_{item}") is Bitmap relumi)
+            return relumi;
+        return Resources.ResourceManager.GetObject(prefix + item) as Bitmap;
+    }
 
     public static Bitmap GetSprite(ushort species, byte form, byte gender, uint formarg, int item, bool isegg, Shiny shiny, EntityContext context = EntityContext.None)
     {

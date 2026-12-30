@@ -26,6 +26,11 @@ public static class SpriteName
     public static string GetResourceStringBall(byte ball) => $"_ball{ball}";
 
     /// <summary>
+    /// Gets the resource name of the Relumi <see cref="Ball"/> sprite.
+    /// </summary>
+    public static string GetResourceStringBallRelumi(byte ball) => $"_rball{ball}";
+
+    /// <summary>
     /// Gets the resource name of the Pokémon sprite.
     /// </summary>
     public static string GetResourceStringSprite(ushort species, byte form, byte gender, uint formarg, EntityContext context = Latest.Context, bool shiny = false)

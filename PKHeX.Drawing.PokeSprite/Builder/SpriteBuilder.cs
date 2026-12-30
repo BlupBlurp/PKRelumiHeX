@@ -192,7 +192,7 @@ public abstract class SpriteBuilder : ISpriteBuilder<Bitmap>
         return ImageUtil.LayerImage(baseImage, itemimg, x, y);
     }
 
-    public Bitmap GetItemSprite(int item, EntityContext context)
+    public virtual Bitmap GetItemSprite(int item, EntityContext context)
     {
         var lump = HeldItemLumpUtil.GetIsLump(item, context);
         return lump switch
