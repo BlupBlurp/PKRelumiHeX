@@ -30,7 +30,7 @@ public sealed partial class SAV_FlagWork8b : Form
         Work = GetFlagWork(SAV);
         TC_Features.SelectedTab = GB_Research;
 
-        // Diff researcher only understands vanilla BDSP binary saves.
+        // FlagDiff only understands vanilla BDSP binary saves; other saves keep the Research tab for manual index lookups.
         bool supportsDiff = SAV is SAV8BS;
         AllowDrop = supportsDiff;
         if (supportsDiff)
@@ -40,7 +40,7 @@ public sealed partial class SAV_FlagWork8b : Form
         }
         else
         {
-            TC_Features.TabPages.Remove(GB_Research);
+            GB_Research.Controls.Remove(GB_Researcher);
         }
 
         NUD_WorkIndex.Minimum = 0;
